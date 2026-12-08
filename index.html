@@ -7,11 +7,18 @@
   <meta name="color-scheme" content="dark" />
   <meta name="description" content="MBKCHEL -- Rust developer. CLI, low-level utilities and Linux systems." />
   <title>MBKCHEL -- /home/mbkchel</title>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!window.__revealReady) document.documentElement.classList.remove('js');
+    }, 2500);
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306060b'/%3E%3Cpath d='M16 46V18h7l9 14 9-14h7v28h-7V30l-9 13-9-13v16z' fill='%23ff79c6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -19,6 +26,7 @@
     <span class="blob blob-cyan"></span>
     <span class="blob blob-violet"></span>
     <span class="grid-floor"></span>
+    <span class="bg-scan"></span>
     <span class="bg-grain"></span>
     <span class="bg-vignette"></span>
   </div>
@@ -30,12 +38,15 @@
       <a class="brand" href="#top" aria-label="MBKCHEL -- наверх">
         <span class="brand-glyph" aria-hidden="true">M</span>
         <span class="brand-name">MBKCHEL</span>
+        <span class="brand-status" aria-hidden="true"><i></i>online</span>
       </a>
 
       <nav class="topnav" aria-label="Разделы">
-        <a href="#links" data-nav="links" data-i18n="nav_links">// links</a>
-        <a href="#stack" data-nav="stack" data-i18n="nav_stack">// inventory</a>
-        <a href="#achievements" data-nav="achievements" data-i18n="nav_ach">// Achievements</a>
+        <a href="#links" data-nav="links"><span class="nav-prefix" aria-hidden="true">// </span><span data-i18n="nav_links">links</span></a>
+        <a href="#projects" data-nav="projects"><span class="nav-prefix" aria-hidden="true">// </span><span data-i18n="nav_projects">projects</span></a>
+        <a href="#stack" data-nav="stack"><span class="nav-prefix" aria-hidden="true">// </span><span data-i18n="nav_stack">inventory</span></a>
+        <a href="#gallery" data-nav="gallery"><span class="nav-prefix" aria-hidden="true">// </span><span data-i18n="nav_gallery">gallery</span></a>
+        <a href="#achievements" data-nav="achievements"><span class="nav-prefix" aria-hidden="true">// </span><span data-i18n="nav_ach">Achievements</span></a>
       </nav>
 
       <div class="topbar-controls">
@@ -59,7 +70,7 @@
           <span class="host">mbkchel@IuseArchBTW</span><span class="sep">:</span><span class="path">~</span><span class="caret">$</span><span class="cmd">whoami</span>
         </p>
 
-        <a class="nick" href="#top">MBKCHEL</a>
+        <a class="nick" href="#top">MBKCHEL<span class="nick-cursor" aria-hidden="true">_</span></a>
 
         <div class="id-meta">
           <p class="homedir">/home/mbkchel</p>
@@ -72,6 +83,16 @@
         <h1><span data-i18n="title_main">System</span> <em data-i18n="title_em">code.</em></h1>
         <p class="lede" data-i18n="lede">Writing CLI and low-level utilities in Rust for Linux. Arch + Niri is my working environment.</p>
 
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">
+            <span data-i18n="cta_projects">View projects</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="#links">
+            <span data-i18n="cta_links">Explore links</span>
+          </a>
+        </div>
+
         <div class="chips">
           <span class="chip pink">Rust</span>
           <span class="chip cyan">MBKCHEL</span>
@@ -79,66 +100,235 @@
         </div>
       </article>
 
-      <aside class="panel art-panel reveal" style="--d: 0.12s" data-glow>
-        <div class="art-stage">
-          <span class="orbit orbit-a" aria-hidden="true"></span>
-          <span class="orbit orbit-b" aria-hidden="true"></span>
-          <span class="art-halo" aria-hidden="true"></span>
-          <figure class="art-slot" id="art-slot">
-            <img id="art-img" class="art-image" src="astolfo.png" alt="Aesthetic Art" />
-            <span class="art-loader" aria-hidden="true"></span>
-          </figure>
-        </div>
-        <div class="art-foot">
-          <div class="art-meta">
-            <span class="tag">/mbkchel_best</span>
-            <span class="tag pink">mbkchel</span>
+      <aside class="panel hero-stage reveal" style="--d: 0.12s" aria-label="Interactive 3D sculpture">
+        <div class="stage-frame" data-glow>
+          <div class="stage-word" aria-hidden="true">MBK</div>
+
+          <div class="core-fallback" aria-hidden="true">
+            <span class="fallback-glow"></span>
+            <span class="fallback-ring fallback-ring-a"></span>
+            <span class="fallback-ring fallback-ring-b"></span>
+            <span class="fallback-sphere"></span>
           </div>
-          <button id="art-refresh" class="art-refresh" type="button" title="New art" aria-label="New art">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <path d="M21 3v6h-6" />
-            </svg>
-          </button>
+
+          <canvas id="core-canvas" aria-hidden="true"></canvas>
+          <span class="stage-scan" aria-hidden="true"></span>
+
+          <div class="stage-hud stage-hud-top">
+            <span class="hud-label"><span class="hud-dot" aria-hidden="true"></span>CORE // 001</span>
+            <span class="hud-coords"><span id="hud-x">X +0.00</span><span id="hud-y">Y +0.00</span></span>
+          </div>
+
+          <div class="stage-hud stage-hud-bottom">
+            <span>WEBGL / THREE.JS</span>
+            <span class="hud-hint" data-i18n="hud_hint">Move cursor to orbit</span>
+            <span class="hud-live"><span class="dot" aria-hidden="true"></span>ONLINE</span>
+          </div>
+
+          <span class="stage-corner tl" aria-hidden="true"></span>
+          <span class="stage-corner tr" aria-hidden="true"></span>
+          <span class="stage-corner bl" aria-hidden="true"></span>
+          <span class="stage-corner br" aria-hidden="true"></span>
+        </div>
+
+        <div class="stage-caption">
+          <span class="tag">iridescent_knot</span>
+          <span class="tag pink">realtime</span>
+          <span class="tag">v.02</span>
         </div>
       </aside>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>RUST <i>✦</i> LINUX <i>✦</i> ARCH <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
+        <span>RUST <i>✦</i> LINUX <i>✦</i> ARCH <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
+      </div>
+    </div>
 
     <section id="links" class="section">
       <div class="section-head reveal">
         <div>
           <p class="kicker" data-i18n="kicker_links">// links</p>
           <h2 data-i18n="links_title">Links</h2>
+          <p class="section-sub" data-i18n="links_note">Social channels and contact points.</p>
         </div>
         <span class="section-meta" aria-hidden="true">06</span>
       </div>
 
       <nav class="socials reveal" aria-label="Соцсети">
         <a class="soc pink" href="https://github.com/MBKCHEL" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">01</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label">GitHub</span>
+          <span class="soc-top">
+            <span class="soc-index">01</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label">GitHub</span>
+            <span class="soc-handle">@MBKCHEL</span>
+          </span>
         </a>
+
         <a class="soc cyan" href="https://t.me/MBKCHELIK" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">02</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label" data-i18n="soc_channel">Telegram Channel</span>
+          <span class="soc-top">
+            <span class="soc-index">02</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label" data-i18n="soc_channel">Telegram Channel</span>
+            <span class="soc-handle">@MBKCHELIK</span>
+          </span>
         </a>
+
         <a class="soc green" href="https://discord.com/users/1026187602442854451" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">03</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label">Discord</span>
+          <span class="soc-top">
+            <span class="soc-index">03</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.245.198.372.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label">Discord</span>
+            <span class="soc-handle">direct message</span>
+          </span>
         </a>
+
         <a class="soc pink" href="https://t.me/mbkchel" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">04</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label">Telegram</span>
+          <span class="soc-top">
+            <span class="soc-index">04</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label">Telegram</span>
+            <span class="soc-handle">@mbkchel</span>
+          </span>
         </a>
+
         <a class="soc cyan" href="https://www.tiktok.com/@mbkchel_official" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">05</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label">TikTok</span>
+          <span class="soc-top">
+            <span class="soc-index">05</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label">TikTok</span>
+            <span class="soc-handle">@mbkchel_official</span>
+          </span>
         </a>
+
         <a class="soc green" href="https://open.spotify.com/user/312yty4gbxrcfgb2ka3kflzfqyhe" target="_blank" rel="noopener noreferrer">
-          <span class="soc-top"><span class="soc-index">06</span><span class="soc-arrow" aria-hidden="true">↗</span></span>
-          <span class="soc-label">Spotify</span>
+          <span class="soc-top">
+            <span class="soc-index">06</span>
+            <span class="soc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" /></svg>
+            </span>
+            <span class="soc-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="soc-bottom">
+            <span class="soc-label">Spotify</span>
+            <span class="soc-handle">profile</span>
+          </span>
         </a>
       </nav>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker" data-i18n="kicker_projects">// selected work</p>
+          <h2 data-i18n="projects_title">Projects</h2>
+          <p class="section-sub" data-i18n="projects_note">A separate shelf for your own builds. Four slots are ready — replace the placeholders.</p>
+        </div>
+        <span class="section-meta" aria-hidden="true">04</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- ============================================================
+             PROJECT SLOT 01
+             Замени href на ссылку своего проекта, заголовок и описание.
+             Если меняешь текст вручную — убери data-i18n у этого текста,
+             иначе смена языка перезапишет его.
+             ============================================================ -->
+        <article class="project-card p-pink reveal" data-glow>
+          <span class="project-ghost" aria-hidden="true">01</span>
+          <div class="project-top">
+            <span class="project-index">01</span>
+            <span class="project-state" data-i18n="project_state">slot</span>
+          </div>
+          <span class="project-glyph" aria-hidden="true">&gt;_</span>
+          <h3>Project_01</h3>
+          <p class="project-desc" data-i18n="project_desc">Reserved slot. Replace this card with a title, a short description and a link.</p>
+          <a class="project-link" href="#">
+            <span data-i18n="project_btn">Project link</span>
+            <span class="project-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- ============================================================
+             PROJECT SLOT 02 — то же самое: ссылка, название, описание.
+             ============================================================ -->
+        <article class="project-card p-cyan reveal" style="--d: 0.06s" data-glow>
+          <span class="project-ghost" aria-hidden="true">02</span>
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="project-state" data-i18n="project_state">slot</span>
+          </div>
+          <span class="project-glyph" aria-hidden="true">{ }</span>
+          <h3>Project_02</h3>
+          <p class="project-desc" data-i18n="project_desc">Reserved slot. Replace this card with a title, a short description and a link.</p>
+          <a class="project-link" href="#">
+            <span data-i18n="project_btn">Project link</span>
+            <span class="project-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- ============================================================
+             PROJECT SLOT 03 — то же самое: ссылка, название, описание.
+             ============================================================ -->
+        <article class="project-card p-green reveal" style="--d: 0.12s" data-glow>
+          <span class="project-ghost" aria-hidden="true">03</span>
+          <div class="project-top">
+            <span class="project-index">03</span>
+            <span class="project-state" data-i18n="project_state">slot</span>
+          </div>
+          <span class="project-glyph" aria-hidden="true">&lt;/&gt;</span>
+          <h3>Project_03</h3>
+          <p class="project-desc" data-i18n="project_desc">Reserved slot. Replace this card with a title, a short description and a link.</p>
+          <a class="project-link" href="#">
+            <span data-i18n="project_btn">Project link</span>
+            <span class="project-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- ============================================================
+             PROJECT SLOT 04 — то же самое: ссылка, название, описание.
+             ============================================================ -->
+        <article class="project-card p-violet reveal" style="--d: 0.18s" data-glow>
+          <span class="project-ghost" aria-hidden="true">04</span>
+          <div class="project-top">
+            <span class="project-index">04</span>
+            <span class="project-state" data-i18n="project_state">slot</span>
+          </div>
+          <span class="project-glyph" aria-hidden="true">::</span>
+          <h3>Project_04</h3>
+          <p class="project-desc" data-i18n="project_desc">Reserved slot. Replace this card with a title, a short description and a link.</p>
+          <a class="project-link" href="#">
+            <span data-i18n="project_btn">Project link</span>
+            <span class="project-link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
     </section>
 
     <section id="stack" class="section">
@@ -180,6 +370,81 @@
       </div>
     </section>
 
+    <section id="gallery" class="section">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker" data-i18n="kicker_gallery">// live feed</p>
+          <h2 data-i18n="gallery_title">Art Gallery</h2>
+          <p class="section-sub" data-i18n="gallery_note">Random art from the network. Switch the mode or refresh the feed whenever you want.</p>
+        </div>
+        <span class="section-meta" aria-hidden="true">01</span>
+      </div>
+
+      <div class="gallery-grid">
+        <aside class="panel art-panel reveal" data-glow>
+          <div class="art-stage">
+            <span class="orbit orbit-a" aria-hidden="true"></span>
+            <span class="orbit orbit-b" aria-hidden="true"></span>
+            <span class="art-halo" aria-hidden="true"></span>
+            <figure class="art-slot" id="art-slot">
+              <img id="art-img" class="art-image" src="astolfo.png" alt="Aesthetic Art" />
+              <span class="art-loader" aria-hidden="true"></span>
+            </figure>
+          </div>
+          <div class="art-foot">
+            <div class="art-meta">
+              <span class="tag">/mbkchel_best</span>
+              <span class="tag pink">mbkchel</span>
+            </div>
+            <button id="art-refresh" class="art-refresh" type="button" title="New art" aria-label="New art">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <path d="M21 3v6h-6" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <div class="gallery-side">
+          <article class="panel gallery-card reveal" style="--d: 0.08s" data-glow>
+            <p class="kicker">// control deck</p>
+            <h3 data-i18n="gallery_card_title">Live art stream</h3>
+            <p class="gallery-copy" data-i18n="gallery_tip">If the network drops, the local Astolfo fallback takes over. Nothing breaks.</p>
+
+            <div class="gallery-readout">
+              <div class="readout-row">
+                <span data-i18n="gallery_mode_label">Current mode</span>
+                <b id="gallery-mode" aria-live="polite">Waifu</b>
+              </div>
+              <div class="readout-row">
+                <span data-i18n="gallery_source">Source</span>
+                <b>nekos.best / ferbooru</b>
+              </div>
+              <div class="readout-row">
+                <span data-i18n="gallery_status">Feed</span>
+                <b class="readout-live"><span class="dot" aria-hidden="true"></span><span data-i18n="gallery_live">live</span></b>
+              </div>
+            </div>
+
+            <div class="gallery-signal" aria-hidden="true">
+              <span class="signal-label">// signal_stable</span>
+              <div class="signal-bars" id="signal-bars"></div>
+            </div>
+
+            <button id="mode-toggle-2" class="btn btn-primary btn-wide" type="button">
+              <span class="mode-dot mode-dot-dark" aria-hidden="true"></span>
+              <span data-i18n="gallery_switch">Switch mode</span>
+            </button>
+          </article>
+
+          <article class="panel gallery-mini reveal" style="--d: 0.14s" data-glow>
+            <span class="gallery-mini-glyph" aria-hidden="true">✦</span>
+            <p>waifu <span aria-hidden="true">/</span> femboy <span aria-hidden="true">/</span> fallback</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="achievements" class="section">
       <div class="section-head reveal">
         <div>
@@ -206,7 +471,11 @@
               src="Linux_kernel_patch.png"
               alt="Patch applied"
               loading="lazy"
+              tabindex="0"
+              role="button"
+              aria-label="Открыть скриншот патча"
             />
+            <span class="ach-zoom" aria-hidden="true" data-i18n="zoom_hint">Click to zoom</span>
           </div>
         </figure>
 
@@ -220,8 +489,15 @@
   </main>
 
   <footer class="foot">
-    <span>exit 0</span>
-    <span>© MBKCHEL · systems</span>
+    <div class="foot-left">
+      <span class="foot-exit">exit 0</span>
+      <span class="foot-sep" aria-hidden="true">/</span>
+      <span>© MBKCHEL · systems</span>
+    </div>
+    <div class="foot-right">
+      <span class="foot-clock"><span id="local-clock">--:--:--</span> local</span>
+      <a class="foot-top" href="#top" data-i18n="foot_top">back to top ↑</a>
+    </div>
   </footer>
 
   <div id="patch-lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Просмотр скриншота патча">
@@ -231,15 +507,20 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const artImg = document.getElementById('art-img');
-      const artSlot = document.getElementById('art-slot');
-      const refreshBtn = document.getElementById('art-refresh');
-      const modeBtn = document.getElementById('mode-toggle');
-      const modeText = document.getElementById('mode-text');
-      const langBtn = document.getElementById('lang-toggle');
-      const langText = document.getElementById('lang-text');
-      const scrollBar = document.getElementById('scroll-bar');
-      const topbar = document.querySelector('.topbar');
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      const artImg = $('#art-img');
+      const artSlot = $('#art-slot');
+      const refreshBtn = $('#art-refresh');
+      const modeBtn = $('#mode-toggle');
+      const modeBtn2 = $('#mode-toggle-2');
+      const modeText = $('#mode-text');
+      const galleryMode = $('#gallery-mode');
+      const langBtn = $('#lang-toggle');
+      const langText = $('#lang-text');
+      const scrollBar = $('#scroll-bar');
+      const topbar = $('.topbar');
 
       const store = {
         get(key) {
@@ -260,63 +541,120 @@
       const i18n = {
         en: {
           status: 'Rust Developer',
-          nav_links: '// links',
-          nav_stack: '// inventory',
-          nav_ach: '// Achievements',
+          nav_links: 'links',
+          nav_projects: 'projects',
+          nav_stack: 'inventory',
+          nav_gallery: 'gallery',
+          nav_ach: 'Achievements',
           kicker_boot: '// boot sequence',
           title_main: 'System',
           title_em: 'code.',
           lede: 'Writing CLI and low-level utilities in Rust for Linux. Arch + Niri is my working environment.',
+          cta_projects: 'View projects',
+          cta_links: 'Explore links',
           kicker_links: '// links',
           links_title: 'Links',
+          links_note: 'Social channels and contact points.',
           soc_channel: 'Telegram Channel',
+          kicker_projects: '// selected work',
+          projects_title: 'Projects',
+          projects_note: 'A separate shelf for your own builds. Four slots are ready — replace the placeholders.',
+          project_state: 'slot',
+          project_desc: 'Reserved slot. Replace this card with a title, a short description and a link.',
+          project_btn: 'Project link',
           kicker_stack: '// inventory',
           stack_title: 'Tech Stack',
           rust_desc: 'The Best Programming Language',
           py_desc: 'Automatization',
+          kicker_gallery: '// live feed',
+          gallery_title: 'Art Gallery',
+          gallery_note: 'Random art from the network. Switch the mode or refresh the feed whenever you want.',
+          gallery_card_title: 'Live art stream',
+          gallery_tip: 'If the network drops, the local Astolfo fallback takes over. Nothing breaks.',
+          gallery_mode_label: 'Current mode',
+          gallery_source: 'Source',
+          gallery_status: 'Feed',
+          gallery_live: 'live',
+          gallery_switch: 'Switch mode',
           kicker_ach: '// Achievements',
           ach_title: 'Achievements',
+          zoom_hint: 'Click to zoom',
+          hud_hint: 'Move cursor to orbit',
           refresh_art: 'New art',
           mode_femboy: 'Mode: Femboy',
           mode_waifu: 'Mode: Waifu',
-          lang_btn: 'Lang: EN'
+          mode_femboy_short: 'Femboy',
+          mode_waifu_short: 'Waifu',
+          lang_btn: 'Lang: EN',
+          foot_top: 'back to top ↑'
         },
         ru: {
           status: 'Rust-разработчик',
-          nav_links: '// ссылки',
-          nav_stack: '// инвентарь',
-          nav_ach: '// Achievements',
+          nav_links: 'ссылки',
+          nav_projects: 'проекты',
+          nav_stack: 'инвентарь',
+          nav_gallery: 'галерея',
+          nav_ach: 'Achievements',
           kicker_boot: '// загрузка системы',
           title_main: 'Системный',
           title_em: 'код.',
           lede: 'Пишу CLI и низкоуровневые утилиты на Rust для Linux. Arch + Niri -- моя рабочая среда.',
+          cta_projects: 'Смотреть проекты',
+          cta_links: 'К ссылкам',
           kicker_links: '// ссылки',
           links_title: 'Ссылки',
+          links_note: 'Соцсети и точки контакта.',
           soc_channel: 'Telegram-канал',
+          kicker_projects: '// избранное',
+          projects_title: 'Проекты',
+          projects_note: 'Отдельная полка для собственных проектов. Четыре слота готовы — замени заглушки.',
+          project_state: 'слот',
+          project_desc: 'Свободный слот. Замени карточку на название, короткое описание и ссылку.',
+          project_btn: 'Ссылка на проект',
           kicker_stack: '// инвентарь',
           stack_title: 'Стек технологий',
           rust_desc: 'Лучший язык программирования',
           py_desc: 'Автоматизация',
+          kicker_gallery: '// живой поток',
+          gallery_title: 'Арт-галерея',
+          gallery_note: 'Случайный арт из сети. Переключай режим или обновляй поток в любой момент.',
+          gallery_card_title: 'Живой арт-поток',
+          gallery_tip: 'Если сеть отвалится, включится локальный Astolfo-фолбэк. Ничего не сломается.',
+          gallery_mode_label: 'Текущий режим',
+          gallery_source: 'Источник',
+          gallery_status: 'Поток',
+          gallery_live: 'live',
+          gallery_switch: 'Сменить режим',
           kicker_ach: '// Achievements',
           ach_title: 'Достижения',
+          zoom_hint: 'Нажми, чтобы увеличить',
+          hud_hint: 'Двигай курсор — ядро вращается',
           refresh_art: 'Новый арт',
           mode_femboy: 'Режим: Фембой',
           mode_waifu: 'Режим: Вайфу',
-          lang_btn: 'Язык: RU'
+          mode_femboy_short: 'Фембой',
+          mode_waifu_short: 'Вайфу',
+          lang_btn: 'Язык: RU',
+          foot_top: 'наверх ↑'
         }
       };
 
       const t = (key) => i18n[currentLang][key];
 
       const updateModeText = () => {
+        const isFemboy = currentMode === 'femboy';
+        document.body.classList.toggle('mode-femboy', isFemboy);
         if (modeText) {
-          modeText.textContent = currentMode === 'femboy' ? t('mode_femboy') : t('mode_waifu');
+          modeText.textContent = isFemboy ? t('mode_femboy') : t('mode_waifu');
+        }
+        if (galleryMode) {
+          galleryMode.textContent = isFemboy ? t('mode_femboy_short') : t('mode_waifu_short');
         }
       };
 
       const applyLang = () => {
         document.documentElement.lang = currentLang;
-        document.querySelectorAll('[data-i18n]').forEach(el => {
+        $$('[data-i18n]').forEach(el => {
           const text = t(el.dataset.i18n);
           if (text !== undefined) el.textContent = text;
         });
@@ -467,14 +805,15 @@
         }
       };
 
-      if (modeBtn) {
-        modeBtn.addEventListener('click', () => {
-          currentMode = currentMode === 'waifu' ? 'femboy' : 'waifu';
-          store.set('art_mode', currentMode);
-          updateModeText();
-          loadArt();
-        });
-      }
+      const toggleMode = () => {
+        currentMode = currentMode === 'waifu' ? 'femboy' : 'waifu';
+        store.set('art_mode', currentMode);
+        updateModeText();
+        loadArt();
+      };
+
+      if (modeBtn) modeBtn.addEventListener('click', toggleMode);
+      if (modeBtn2) modeBtn2.addEventListener('click', toggleMode);
 
       if (langBtn) {
         langBtn.addEventListener('click', () => {
@@ -484,9 +823,7 @@
         });
       }
 
-      if (refreshBtn) {
-        refreshBtn.addEventListener('click', loadArt);
-      }
+      if (refreshBtn) refreshBtn.addEventListener('click', loadArt);
 
       artImg.addEventListener('error', () => {
         const current = artImg.getAttribute('src') || '';
@@ -498,19 +835,24 @@
         }
       });
 
-      const patchImg = document.querySelector('.ach-shot-img');
+      // Placeholder project links should not jump the page.
+      $$('a[href="#"]').forEach(link => {
+        link.addEventListener('click', (event) => event.preventDefault());
+      });
+
+      const patchImg = $('.ach-shot-img');
       if (patchImg) {
         patchImg.addEventListener('error', () => {
           const current = patchImg.getAttribute('src') || '';
-          if (current !== 'Linux_kernel_patch.jpg') {
-            patchImg.src = 'Linux_kernel_patch.jpg';
+          if (current !== 'Linux_kernel_patch_not_ups.jpg') {
+            patchImg.src = 'Linux_kernel_patch_not_ups.jpg';
           }
         });
       }
 
-      const lightbox = document.getElementById('patch-lightbox');
-      const lightboxImg = document.getElementById('patch-lightbox-img');
-      const lightboxClose = document.getElementById('patch-lightbox-close');
+      const lightbox = $('#patch-lightbox');
+      const lightboxImg = $('#patch-lightbox-img');
+      const lightboxClose = $('#patch-lightbox-close');
 
       const openLightbox = () => {
         if (!patchImg || !lightbox || !lightboxImg) return;
@@ -535,6 +877,12 @@
 
       if (patchImg) {
         patchImg.addEventListener('click', openLightbox);
+        patchImg.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openLightbox();
+          }
+        });
       }
       if (lightboxClose) {
         lightboxClose.addEventListener('click', closeLightbox);
@@ -550,7 +898,7 @@
         }
       });
 
-      const revealEls = document.querySelectorAll('.reveal');
+      const revealEls = $$('.reveal');
       if ('IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
@@ -564,9 +912,10 @@
       } else {
         revealEls.forEach(el => el.classList.add('is-visible'));
       }
+      window.__revealReady = true;
 
-      const navLinks = Array.from(document.querySelectorAll('.topnav a[data-nav]'));
-      const sectionIds = ['links', 'stack', 'achievements'];
+      const navLinks = $$('.topnav a[data-nav]');
+      const sectionIds = ['links', 'projects', 'stack', 'gallery', 'achievements'];
 
       const updateActiveNav = () => {
         if (!navLinks.length) return;
@@ -603,9 +952,458 @@
       window.addEventListener('resize', updateScrollProgress);
       updateScrollProgress();
 
+      // Local clock in the footer.
+      const clockEl = $('#local-clock');
+      if (clockEl) {
+        const tick = () => {
+          clockEl.textContent = new Date().toLocaleTimeString([], { hour12: false });
+        };
+        tick();
+        window.setInterval(tick, 1000);
+      }
+
+      // Decorative live signal in the gallery control deck.
+      const signalBars = $('#signal-bars');
+      if (signalBars) {
+        for (let i = 0; i < 34; i += 1) {
+          const bar = document.createElement('span');
+          bar.style.setProperty('--h', (18 + Math.random() * 78).toFixed(0) + '%');
+          bar.style.setProperty('--d', (Math.random() * 1.8).toFixed(2) + 's');
+          signalBars.appendChild(bar);
+        }
+      }
+
+      // ---------- Interactive Three.js sculpture ----------
+      const initCoreScene = () => {
+        const canvas = $('#core-canvas');
+        const stage = $('.hero-stage');
+        const frame = $('.stage-frame');
+        if (!canvas || !stage || !frame || !window.THREE) return;
+
+        const THREE = window.THREE;
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          return;
+        }
+
+        renderer.setClearColor(0x000000, 0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 8);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const isCompact = window.innerWidth < 720;
+        const palette = {
+          pink: new THREE.Color(0xff79c6),
+          cyan: new THREE.Color(0x8be9fd),
+          violet: new THREE.Color(0xbd93f9),
+          white: new THREE.Color(0xffffff)
+        };
+
+        // Iridescent torus knot — the centerpiece.
+        const uniforms = {
+          uTime: { value: 0 },
+          uPink: { value: palette.pink },
+          uCyan: { value: palette.cyan },
+          uViolet: { value: palette.violet }
+        };
+
+        const knotMaterial = new THREE.ShaderMaterial({
+          uniforms,
+          vertexShader: `
+            uniform float uTime;
+            varying vec3 vNormal;
+            varying vec3 vView;
+            varying vec2 vUv;
+            varying vec3 vPos;
+            void main() {
+              vec3 p = position;
+              float ripple = sin(p.x * 6.0 + uTime * 1.6)
+                           * sin(p.y * 5.0 - uTime * 1.2)
+                           * sin(p.z * 6.5 + uTime * 0.9);
+              p += normal * ripple * 0.018;
+              vec4 mv = modelViewMatrix * vec4(p, 1.0);
+              vNormal = normalize(normalMatrix * normal);
+              vView = -mv.xyz;
+              vUv = uv;
+              vPos = p;
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uPink;
+            uniform vec3 uCyan;
+            uniform vec3 uViolet;
+            varying vec3 vNormal;
+            varying vec3 vView;
+            varying vec2 vUv;
+            varying vec3 vPos;
+            void main() {
+              vec3 n = normalize(vNormal);
+              vec3 v = normalize(vView);
+              float ndv = clamp(dot(n, v), 0.0, 1.0);
+              float fres = pow(1.0 - ndv, 2.5);
+
+              // Palette-locked thin-film iridescence (cyan -> violet -> pink).
+              float hue = fres * 1.15 + n.x * 0.26 + n.y * 0.2 + uTime * 0.035;
+              vec3 irid = mix(uCyan, uPink, 0.5 + 0.5 * sin(hue * 6.28318));
+              irid = mix(irid, uViolet, 0.28 + 0.28 * sin(hue * 6.28318 + 2.1));
+
+              // Fine energy filaments running along the knot.
+              float band = sin(vUv.x * 220.0 - uTime * 3.2) * 0.5 + 0.5;
+              band = pow(band, 24.0);
+              float band2 = pow(sin(vUv.x * 55.0 + uTime * 1.1) * 0.5 + 0.5, 30.0);
+
+              // Two fake specular highlights.
+              vec3 l1 = normalize(vec3(0.55, 0.9, 0.75));
+              vec3 l2 = normalize(vec3(-0.75, -0.3, 0.55));
+              float spec = pow(max(dot(reflect(-l1, n), v), 0.0), 52.0);
+              float spec2 = pow(max(dot(reflect(-l2, n), v), 0.0), 28.0);
+
+              // Vertical scan sweep.
+              float scan = smoothstep(0.86, 1.0, sin(vPos.y * 10.0 - uTime * 2.0) * 0.5 + 0.5);
+
+              // Form shading so the tube keeps its volume.
+              float form = 0.32 + 0.68 * smoothstep(-1.0, 1.0, n.y * 0.7 + n.x * 0.3);
+
+              vec3 base = vec3(0.01, 0.013, 0.028);
+              vec3 col = base;
+              col += irid * form * (0.22 + fres * 1.3);
+              col += mix(uPink, uCyan, band2) * band * 0.42;
+              col += vec3(0.85, 0.95, 1.0) * spec * 0.5;
+              col += uCyan * spec2 * 0.2;
+              col += uViolet * scan * 0.05;
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `
+        });
+
+        const knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.12, 0.36, isCompact ? 190 : 320, isCompact ? 28 : 44, 2, 3),
+          knotMaterial
+        );
+        group.add(knot);
+
+        // Ghost shell — a coarser wireframe copy, aligned with the knot.
+        const echo = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.12, 0.36, 72, 8, 2, 3),
+          new THREE.MeshBasicMaterial({
+            color: 0x8be9fd,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.055,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        echo.scale.setScalar(1.14);
+        group.add(echo);
+
+        // Soft round sprite used by dust, glows and shard halos.
+        const dotCanvas = document.createElement('canvas');
+        dotCanvas.width = 64;
+        dotCanvas.height = 64;
+        const dotCtx = dotCanvas.getContext('2d');
+        const dotGradient = dotCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        dotGradient.addColorStop(0, 'rgba(255,255,255,1)');
+        dotGradient.addColorStop(0.4, 'rgba(255,255,255,0.55)');
+        dotGradient.addColorStop(1, 'rgba(255,255,255,0)');
+        dotCtx.fillStyle = dotGradient;
+        dotCtx.fillRect(0, 0, 64, 64);
+        const dotTexture = new THREE.CanvasTexture(dotCanvas);
+
+        const makeDust = (count, minRadius, maxRadius, size, opacity) => {
+          const positions = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          for (let i = 0; i < count; i += 1) {
+            const radius = minRadius + Math.pow(Math.random(), 1.5) * (maxRadius - minRadius);
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.85;
+            positions[i * 3 + 2] = radius * Math.cos(phi);
+
+            const roll = Math.random();
+            const color = roll < 0.4 ? palette.pink
+              : roll < 0.78 ? palette.cyan
+              : roll < 0.94 ? palette.violet
+              : palette.white;
+            colors[i * 3] = color.r;
+            colors[i * 3 + 1] = color.g;
+            colors[i * 3 + 2] = color.b;
+          }
+
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          const material = new THREE.PointsMaterial({
+            size,
+            map: dotTexture,
+            vertexColors: true,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true
+          });
+
+          return new THREE.Points(geometry, material);
+        };
+
+        const dustFar = makeDust(isCompact ? 280 : 680, 2.9, 5.5, 0.075, 0.5);
+        const dustNear = makeDust(isCompact ? 200 : 460, 2.0, 3.4, 0.05, 0.75);
+        const sparks = makeDust(isCompact ? 80 : 170, 1.55, 2.55, 0.11, 0.9);
+        scene.add(dustFar, dustNear, sparks);
+
+        const makeRing = (radius, tube, color, opacity, rotation) => {
+          const mesh = new THREE.Mesh(
+            new THREE.TorusGeometry(radius, tube, 6, 260),
+            new THREE.MeshBasicMaterial({
+              color,
+              transparent: true,
+              opacity,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            })
+          );
+          mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+          group.add(mesh);
+          return mesh;
+        };
+
+        const ringPink = makeRing(2.16, 0.007, 0xff79c6, 0.5, [Math.PI * 0.46, 0.2, 0]);
+        const ringCyan = makeRing(2.46, 0.005, 0x8be9fd, 0.34, [-0.34, 0.78, 0.26]);
+        const ringViolet = makeRing(1.86, 0.004, 0xbd93f9, 0.3, [0.92, -0.38, 0.5]);
+
+        const dotRingCount = 120;
+        const dotRingPositions = new Float32Array(dotRingCount * 3);
+        for (let i = 0; i < dotRingCount; i += 1) {
+          const angle = (i / dotRingCount) * Math.PI * 2;
+          dotRingPositions[i * 3] = Math.cos(angle) * 2.75;
+          dotRingPositions[i * 3 + 1] = Math.sin(angle) * 2.75;
+          dotRingPositions[i * 3 + 2] = 0;
+        }
+        const dotRingGeometry = new THREE.BufferGeometry();
+        dotRingGeometry.setAttribute('position', new THREE.BufferAttribute(dotRingPositions, 3));
+        const dotRing = new THREE.Points(dotRingGeometry, new THREE.PointsMaterial({
+          color: 0x8be9fd,
+          size: 0.045,
+          map: dotTexture,
+          transparent: true,
+          opacity: 0.6,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          sizeAttenuation: true
+        }));
+        dotRing.rotation.set(0.6, 0.15, -0.4);
+        group.add(dotRing);
+
+        const scanRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.78, 0.006, 4, 180),
+          new THREE.MeshBasicMaterial({
+            color: 0x8be9fd,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        scanRing.rotation.x = Math.PI / 2;
+        group.add(scanRing);
+
+        const shardConfigs = [
+          { radius: 2.16, speed: 0.5, tilt: 0.35, phase: 0, color: 0xff79c6, size: 0.085 },
+          { radius: 2.46, speed: -0.38, tilt: -0.5, phase: 1.7, color: 0x8be9fd, size: 0.07 },
+          { radius: 2.0, speed: 0.62, tilt: 0.9, phase: 3.2, color: 0xbd93f9, size: 0.06 },
+          { radius: 2.64, speed: -0.3, tilt: 0.15, phase: 4.4, color: 0xff79c6, size: 0.055 },
+          { radius: 1.9, speed: 0.75, tilt: -0.8, phase: 5.3, color: 0x8be9fd, size: 0.05 }
+        ];
+
+        const shards = shardConfigs.map((config) => {
+          const mesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(config.size, 0),
+            new THREE.MeshBasicMaterial({ color: config.color })
+          );
+          const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: dotTexture,
+            color: config.color,
+            transparent: true,
+            opacity: 0.5,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          halo.scale.setScalar(config.size * 9);
+          mesh.add(halo);
+          group.add(mesh);
+          return { mesh, config };
+        });
+
+        const makeGlow = (color, opacity, scale, position) => {
+          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: dotTexture,
+            color,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          sprite.scale.set(scale, scale, 1);
+          sprite.position.set(position[0], position[1], position[2]);
+          group.add(sprite);
+          return sprite;
+        };
+
+        makeGlow(0xff79c6, 0.32, 5.8, [-1.3, 0.5, -2.1]);
+        makeGlow(0x8be9fd, 0.28, 5.0, [1.5, -0.6, -2.3]);
+        makeGlow(0xffffff, 0.12, 2.4, [0, 0, -0.4]);
+
+        const hudX = $('#hud-x');
+        const hudY = $('#hud-y');
+        const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+        const formatCoord = (value) => (value >= 0 ? '+' : '') + value.toFixed(2);
+
+        const onPointerMove = (event) => {
+          if (event.pointerType === 'touch') return;
+          const rect = frame.getBoundingClientRect();
+          pointer.tx = (event.clientX - rect.left) / rect.width - 0.5;
+          pointer.ty = (event.clientY - rect.top) / rect.height - 0.5;
+          if (hudX) hudX.textContent = 'X ' + formatCoord(pointer.tx * 2);
+          if (hudY) hudY.textContent = 'Y ' + formatCoord(pointer.ty * 2);
+        };
+
+        frame.addEventListener('pointermove', onPointerMove, { passive: true });
+        frame.addEventListener('pointerleave', () => {
+          pointer.tx = 0;
+          pointer.ty = 0;
+          if (hudX) hudX.textContent = 'X +0.00';
+          if (hudY) hudY.textContent = 'Y +0.00';
+        });
+
+        const resize = () => {
+          const width = frame.clientWidth;
+          const height = frame.clientHeight;
+          if (!width || !height) return;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          if (reduceMotion) renderer.render(scene, camera);
+        };
+
+        if ('ResizeObserver' in window) {
+          const resizeObserver = new ResizeObserver(resize);
+          resizeObserver.observe(frame);
+        } else {
+          window.addEventListener('resize', resize);
+        }
+        resize();
+
+        const clock = new THREE.Clock();
+        let inView = true;
+
+        const animate = () => {
+          requestAnimationFrame(animate);
+          if (!inView || document.hidden) return;
+
+          const time = clock.getElapsedTime();
+          pointer.x += (pointer.tx - pointer.x) * 0.055;
+          pointer.y += (pointer.ty - pointer.y) * 0.055;
+
+          group.rotation.y = Math.sin(time * 0.12) * 0.12 + pointer.x * 1.15;
+          group.rotation.x = Math.sin(time * 0.18) * 0.06 - pointer.y * 0.7;
+
+          knot.rotation.y = time * 0.2;
+          knot.rotation.z = time * 0.055;
+          knot.scale.setScalar(1 + Math.sin(time * 1.6) * 0.008);
+          echo.rotation.copy(knot.rotation);
+          echo.scale.setScalar(1.14 + Math.sin(time * 1.1) * 0.012);
+          echo.material.opacity = 0.045 + Math.sin(time * 1.4) * 0.012;
+
+          ringPink.rotation.z = time * 0.18;
+          ringCyan.rotation.z = -time * 0.14;
+          ringViolet.rotation.z = time * 0.1;
+          dotRing.rotation.z = -time * 0.08;
+
+          const scanPhase = time * 0.75;
+          scanRing.position.y = Math.sin(scanPhase) * 1.15;
+          scanRing.material.opacity = 0.12 + Math.abs(Math.cos(scanPhase)) * 0.22;
+
+          shards.forEach(({ mesh, config }) => {
+            const angle = time * config.speed + config.phase;
+            mesh.position.set(
+              Math.cos(angle) * config.radius,
+              Math.sin(angle * 1.25) * 0.8,
+              Math.sin(angle) * config.radius * Math.cos(config.tilt)
+            );
+            mesh.rotation.x = time * 1.1 + config.phase;
+            mesh.rotation.y = time * 0.8 + config.phase;
+          });
+
+          dustFar.rotation.y = time * 0.018;
+          dustFar.rotation.x = Math.sin(time * 0.07) * 0.06;
+          dustNear.rotation.y = -time * 0.032;
+          dustNear.rotation.x = Math.cos(time * 0.09) * 0.05;
+          sparks.rotation.y = time * 0.05;
+          dustNear.material.opacity = 0.65 + Math.sin(time * 1.3) * 0.1;
+          sparks.material.opacity = 0.78 + Math.sin(time * 2.0 + 1.0) * 0.14;
+
+          uniforms.uTime.value = time;
+          renderer.render(scene, camera);
+        };
+
+        if ('IntersectionObserver' in window) {
+          const stageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { inView = entry.isIntersecting; });
+          }, { threshold: 0.02 });
+          stageObserver.observe(frame);
+        }
+
+        canvas.addEventListener('webglcontextlost', (event) => {
+          event.preventDefault();
+          stage.classList.remove('is-3d');
+        });
+
+        stage.classList.add('is-3d');
+
+        if (reduceMotion) {
+          group.rotation.set(0.18, -0.5, 0);
+          knot.rotation.set(0.35, 0.9, 0.15);
+          echo.rotation.copy(knot.rotation);
+          ringPink.rotation.z = 0.6;
+          ringCyan.rotation.z = -0.4;
+          ringViolet.rotation.z = 0.2;
+          uniforms.uTime.value = 0.8;
+          shards.forEach(({ mesh, config }) => {
+            const angle = config.phase + 0.4;
+            mesh.position.set(
+              Math.cos(angle) * config.radius,
+              Math.sin(angle * 1.25) * 0.8,
+              Math.sin(angle) * config.radius * Math.cos(config.tilt)
+            );
+          });
+          renderer.render(scene, camera);
+          return;
+        }
+
+        animate();
+      };
+
       try {
         if (finePointer && !reduceMotion) {
-          const cursorGlow = document.querySelector('.cursor-glow');
+          const cursorGlow = $('.cursor-glow');
           window.addEventListener('pointermove', (event) => {
             if (event.pointerType === 'touch') return;
             if (cursorGlow) {
@@ -623,8 +1421,8 @@
             target.style.setProperty('--my', (event.clientY - rect.top) + 'px');
           }, { passive: true });
 
-          const stage = document.querySelector('.art-stage');
-          const slot = document.querySelector('.art-slot');
+          const stage = $('.art-stage');
+          const slot = $('.art-slot');
           if (stage && slot) {
             stage.addEventListener('pointermove', (event) => {
               if (event.pointerType === 'touch') return;
@@ -644,6 +1442,7 @@
         console.error('Interaction setup error:', err);
       }
 
+      initCoreScene();
       applyLang();
       loadArt();
     });
