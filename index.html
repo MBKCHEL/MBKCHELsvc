@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#151311" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <meta name="description" content="MBKCHEL -- Rust developer. CLI, low-level utilities and Linux systems." />
   <title>MBKCHEL -- /home/mbkchel</title>
   <script>
     document.documentElement.classList.add('js');
     try {
       var savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'ember' || savedTheme === 'midnight' || savedTheme === 'forest' || savedTheme === 'berry') {
+      if (['ember', 'midnight', 'forest', 'berry', 'paper', 'ocean', 'cocoa', 'dusk'].indexOf(savedTheme) !== -1) {
         document.documentElement.dataset.theme = savedTheme;
       }
+      if (localStorage.getItem('xmas') === '1') document.documentElement.classList.add('is-newyear');
     } catch (err) { /* private mode */ }
     window.setTimeout(function () {
       if (!window.__revealReady) document.documentElement.classList.remove('js');
@@ -27,8 +28,12 @@
 </head>
 <body>
   <div class="bg" aria-hidden="true">
+    <span class="bg-blob bg-blob-a"></span>
+    <span class="bg-blob bg-blob-b"></span>
     <span class="bg-noise"></span>
   </div>
+
+  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -47,10 +52,16 @@
       </nav>
 
       <div class="topbar-controls">
-        <button id="theme-toggle" class="topbar-mode-btn" type="button" title="Сменить цветовую тему">
-          <span class="mode-dot mode-dot-theme" aria-hidden="true"></span>
-          <span id="theme-text">Theme: Ember</span>
+        <button id="palette-toggle" class="topbar-mode-btn palette-toggle" type="button" title="Command palette (Ctrl+K)" aria-label="Command palette (Ctrl+K)">
+          <span class="palette-key" aria-hidden="true">^K</span>
         </button>
+        <div class="theme-wrap">
+          <button id="theme-toggle" class="topbar-mode-btn" type="button" title="Сменить цветовую тему" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+            <span class="mode-dot mode-dot-theme" aria-hidden="true"></span>
+            <span id="theme-text">Theme: Ember</span>
+          </button>
+          <div id="theme-menu" class="theme-menu" role="listbox" aria-label="Цветовые темы" hidden></div>
+        </div>
         <button id="mode-toggle" class="topbar-mode-btn" type="button" title="Переключить режим артов">
           <span class="mode-dot" aria-hidden="true"></span>
           <span id="mode-text">Mode: Neko</span>
@@ -59,6 +70,10 @@
           <span class="mode-dot mode-dot-teal" aria-hidden="true"></span>
           <span id="lang-text">Lang: EN</span>
         </button>
+        <button id="xmas-toggle" class="topbar-mode-btn xmas-toggle" type="button" title="Новогодний режим" aria-pressed="false">
+          <span class="xmas-snow" aria-hidden="true">❄</span>
+          <span id="xmas-text" class="xmas-text">NY: Off</span>
+        </button>
       </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
@@ -66,11 +81,22 @@
 
   <main id="top">
 
+    <div class="xmas-garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
     <section class="hero">
       <div class="hero-masthead reveal">
-        <p class="prompt">
-          <span class="host">mbkchel@IuseArchBTW</span><span class="sep">:</span><span class="path">~</span><span class="caret">$</span><span class="cmd">whoami</span>
+        <p class="prompt prompt-trigger" id="hero-prompt" role="button" tabindex="0" title="Открыть мини-терминал (Ctrl+`)" aria-label="Открыть мини-терминал">
+          <span class="prompt-main"><span class="host">mbkchel@IuseNixOSbtw</span><span class="sep">:</span><span class="path">~</span><span class="caret">$</span><span class="cmd">whoami</span></span>
+          <span class="prompt-hint" aria-hidden="true">>_ shell</span>
         </p>
+
+        <span class="hero-stamp" aria-hidden="true">
+          <span><b>NIXOS</b>BTW<br><i>Rust · Niri</i></span>
+        </span>
 
         <h1 class="hero-name">MBKCHEL<span class="nick-cursor" aria-hidden="true">_</span></h1>
 
@@ -81,38 +107,68 @@
         <div class="id-meta">
           <p class="homedir">/home/mbkchel</p>
           <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Rust Developer</span></p>
-          <p class="id-extra">Arch Linux · Niri</p>
+          <p class="id-extra">NixOS · Niri</p>
         </div>
       </div>
 
       <article class="panel hero-copy reveal" style="--d: 0.06s">
-        <p class="kicker" data-i18n="kicker_boot">a little about me</p>
-        <h2 class="hero-title"><span data-i18n="title_main">System</span> <em data-i18n="title_em">code.</em></h2>
-        <p class="lede" data-i18n="lede">Writing CLI and low-level utilities in Rust for Linux. Arch + Niri is my working environment.</p>
+        <div class="hero-copy-main">
+          <p class="kicker" data-i18n="kicker_boot">a little about me</p>
+          <h2 class="hero-title"><span data-i18n="title_main">System</span> <em data-i18n="title_em">code.</em></h2>
+          <p class="lede" data-i18n="lede">Writing CLI and low-level utilities in Rust for Linux. NixOS + Niri is my working environment.</p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">
-            <span data-i18n="cta_projects">View projects</span>
-            <span class="btn-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="btn btn-ghost" href="#links">
-            <span data-i18n="cta_links">Explore links</span>
-          </a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="cta_projects">View projects</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="#links">
+              <span data-i18n="cta_links">Explore links</span>
+            </a>
+          </div>
+
+          <div class="chips">
+            <span class="chip c-rust">Rust</span>
+            <span class="chip c-teal">NixOS + Niri</span>
+            <span class="chip c-mustard">CLI</span>
+            <span class="chip c-cobalt">Low-level</span>
+          </div>
         </div>
 
-        <div class="chips">
-          <span class="chip c-rust">Rust</span>
-          <span class="chip c-teal">Arch Linux + Niri</span>
-          <span class="chip c-mustard">CLI</span>
-          <span class="chip c-cobalt">Low-level</span>
-        </div>
+        <aside class="hero-id" aria-label="Краткая карточка профиля">
+          <div class="hero-id-top">
+            <span class="hero-id-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="hero-id-label">~/.profile</span>
+          </div>
+          <div class="hero-id-head">
+            <span class="hero-id-avatar" aria-hidden="true">M</span>
+            <span class="hero-id-person">
+              <strong>MBKCHEL</strong>
+              <small>Rust Developer</small>
+            </span>
+          </div>
+          <dl class="hero-id-list">
+            <div><dt>os</dt><dd>NixOS 26.11</dd></div>
+            <div><dt>wm</dt><dd>Niri · Wayland</dd></div>
+            <div><dt>shell</dt><dd>fish</dd></div>
+            <div><dt>stack</dt><dd>Rust · Python</dd></div>
+            <div><dt>cpu</dt><dd>Ryzen 5 5600</dd></div>
+            <div><dt>gpu</dt><dd>RTX 4060 Ti</dd></div>
+          </dl>
+          <div class="hero-id-foot" aria-hidden="true">
+            <span class="hero-id-pill">SysPrint</span>
+            <span class="hero-id-pill">FeRoX</span>
+            <span class="hero-id-pill">RNAC</span>
+            <span class="hero-id-pill">SysPMF</span>
+          </div>
+        </aside>
       </article>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>RUST <i>✦</i> LINUX <i>✦</i> ARCH <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
-        <span>RUST <i>✦</i> LINUX <i>✦</i> ARCH <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
+        <span>RUST <i>✦</i> LINUX <i>✦</i> NIXOS <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
+        <span>RUST <i>✦</i> LINUX <i>✦</i> NIXOS <i>✦</i> NIRI <i>✦</i> CLI <i>✦</i> LOW-LEVEL <i>✦</i> OPEN SOURCE <i>✦</i> SYSTEMS <i>✦</i></span>
       </div>
     </div>
 
@@ -238,7 +294,7 @@
           <span class="tier-mark" aria-hidden="true">L</span>
           <div class="tier-body">
             <code>Linux</code>
-            <small>Arch / Niri</small>
+            <small>NixOS / Niri</small>
           </div>
         </article>
 
@@ -479,9 +535,48 @@
     </div>
   </footer>
 
+  <a id="to-top" class="to-top" href="#top" aria-label="Наверх" title="Наверх">↑</a>
+
+  <button id="neko-pet" class="neko-pet" type="button" aria-label="Погладить неко" title="Погладить неко">
+    <span id="neko-bubble" class="neko-bubble" aria-live="polite"></span>
+    <svg class="neko-svg" viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="currentColor" d="M2 0h1v1H2z M11 0h1v1h-1z M1 1h3v1H1z M10 1h3v1h-3z M1 2h1v1H1z M3 2h1v1H3z M10 2h1v1h-1z M12 2h1v1h-1z M1 3h1v1H1z M12 3h1v1h-1z M1 4h1v1H1z M12 4h1v1h-1z M1 5h1v1H1z M12 5h1v1h-1z M1 6h1v1H1z M12 6h1v1h-1z M2 7h1v1H2z M11 7h1v1h-1z M2 8h10v1H2z M2 9h1v1H2z M5 9h4v1H5z M11 9h1v1h-1z M2 10h1v1H2z M5 10h1v1H5z M8 10h1v1H8z M11 10h1v1h-1z M3 11h2v1H3z M9 11h2v1H9z" />
+      <path class="neko-eyes" fill="var(--rust)" d="M4 4h1v1H4z M9 4h1v1H9z" />
+      <path fill="var(--rust)" d="M6 6h2v1H6z" />
+    </svg>
+  </button>
+
   <div id="patch-lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Просмотр изображения">
     <button id="patch-lightbox-close" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
     <img id="patch-lightbox-img" class="lightbox-img" src="" alt="" />
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="palette" class="palette" hidden aria-modal="true" role="dialog" aria-label="Командная палитра">
+    <div class="palette-window">
+      <div class="palette-input-wrap">
+        <span class="palette-promptsym" aria-hidden="true">&gt;</span>
+        <input id="palette-input" class="palette-input" type="text" placeholder="Search commands..." autocomplete="off" spellcheck="false" aria-label="Поиск команд" />
+        <kbd class="palette-kbd">esc</kbd>
+      </div>
+      <div id="palette-list" class="palette-list" role="listbox" aria-label="Команды"></div>
+    </div>
+  </div>
+
+  <div id="term" class="term" hidden aria-modal="true" role="dialog" aria-label="Мини-терминал">
+    <div class="term-window">
+      <div class="term-bar">
+        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">mbkchel@IuseNixOSbtw - zsh</span>
+        <button id="term-close" class="term-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div id="term-body" class="term-body" aria-live="polite"></div>
+      <form id="term-form" class="term-form" autocomplete="off">
+        <span class="term-prompt" aria-hidden="true"><span class="host">mbkchel@IuseNixOSbtw</span><span class="sep">:</span><span class="path">~</span><span class="caret">$</span></span>
+        <input id="term-input" class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Команда" placeholder="help · Tab" />
+      </form>
+    </div>
   </div>
 
   <script>
@@ -502,6 +597,15 @@
       const langText = $('#lang-text');
       const scrollBar = $('#scroll-bar');
       const topbar = $('.topbar');
+      const themeMenu = $('#theme-menu');
+      const heroPrompt = $('#hero-prompt');
+      const toTop = $('#to-top');
+      const nekoPet = $('#neko-pet');
+      const nekoBubble = $('#neko-bubble');
+      const paletteToggle = $('#palette-toggle');
+      const xmasToggle = $('#xmas-toggle');
+      const xmasText = $('#xmas-text');
+      const snowLayer = $('#snow-layer');
 
       const store = {
         get(key) {
@@ -517,13 +621,18 @@
       let requestId = 0;
 
       const themes = [
-        { id: 'ember', name: 'Ember', color: '#151311' },
-        { id: 'midnight', name: 'Midnight', color: '#0f131b' },
-        { id: 'forest', name: 'Forest', color: '#0f1713' },
-        { id: 'berry', name: 'Berry', color: '#17121b' }
+        { id: 'ember', name: 'Ember', color: '#151311', scheme: 'dark', swatch: ['#151311', '#e07052', '#e2b04c', '#56b8a6'] },
+        { id: 'midnight', name: 'Midnight', color: '#0f131b', scheme: 'dark', swatch: ['#0f131b', '#f0806a', '#e8bf63', '#5cc8d4'] },
+        { id: 'forest', name: 'Forest', color: '#0f1713', scheme: 'dark', swatch: ['#0f1713', '#e28763', '#dcb65c', '#5fc2aa'] },
+        { id: 'berry', name: 'Berry', color: '#17121b', scheme: 'dark', swatch: ['#17121b', '#ec7d6f', '#e5b866', '#5fc4b8'] },
+        { id: 'paper', name: 'Paper', color: '#f2ebdd', scheme: 'light', swatch: ['#f2ebdd', '#c0502f', '#9a6b12', '#1d7d70'] },
+        { id: 'ocean', name: 'Ocean', color: '#0e1a20', scheme: 'dark', swatch: ['#0e1a20', '#e08264', '#dcb76a', '#62c0b4'] },
+        { id: 'cocoa', name: 'Cocoa', color: '#1b1410', scheme: 'dark', swatch: ['#1b1410', '#e27a55', '#e3b260', '#79b8a4'] },
+        { id: 'dusk', name: 'Dusk', color: '#16141c', scheme: 'dark', swatch: ['#16141c', '#e58a76', '#e0b96a', '#78c3b8'] }
       ];
       let currentTheme = store.get('theme') || 'ember';
       if (!themes.some(item => item.id === currentTheme)) currentTheme = 'ember';
+      let themeSwitchTimer = null;
 
       const i18n = {
         en: {
@@ -536,7 +645,7 @@
           kicker_boot: 'a little about me',
           title_main: 'System',
           title_em: 'code.',
-          lede: 'Writing CLI and low-level utilities in Rust for Linux. Arch + Niri is my working environment.',
+          lede: 'Writing CLI and low-level utilities in Rust for Linux. NixOS + Niri is my working environment.',
           cta_projects: 'View projects',
           cta_links: 'Explore links',
           kicker_links: 'links',
@@ -577,6 +686,15 @@
           mode_waifu_short: 'Neko',
           theme_prefix: 'Theme',
           lang_btn: 'Lang: EN',
+          prompt_shell: 'Open mini terminal (Ctrl+`)',
+          to_top: 'Back to top',
+          neko_pet: 'Pet the cat',
+          palette_open: 'Command palette (Ctrl+K)',
+          xmas_title: 'New Year mode',
+          xmas_on: 'NY: On',
+          xmas_off: 'NY: Off',
+          xmas_toast_on: '❄ New Year mode on',
+          xmas_toast_off: 'New Year mode off',
           foot_top: 'back to top ↑'
         },
         ru: {
@@ -589,7 +707,7 @@
           kicker_boot: 'немного обо мне',
           title_main: 'Системный',
           title_em: 'код.',
-          lede: 'Пишу CLI и низкоуровневые утилиты на Rust для Linux. Arch + Niri -- моя рабочая среда.',
+          lede: 'Пишу CLI и низкоуровневые утилиты на Rust для Linux. NixOS + Niri -- моя рабочая среда.',
           cta_projects: 'Смотреть проекты',
           cta_links: 'К ссылкам',
           kicker_links: 'ссылки',
@@ -630,6 +748,15 @@
           mode_waifu_short: 'Неко',
           theme_prefix: 'Тема',
           lang_btn: 'Язык: RU',
+          prompt_shell: 'Открыть мини-терминал (Ctrl+`)',
+          to_top: 'Наверх',
+          neko_pet: 'Погладить неко',
+          palette_open: 'Командная палитра (Ctrl+K)',
+          xmas_title: 'Новогодний режим',
+          xmas_on: 'НГ: вкл',
+          xmas_off: 'НГ: выкл',
+          xmas_toast_on: '❄ Новогодний режим включён',
+          xmas_toast_off: 'Новогодний режим выключен',
           foot_top: 'наверх ↑'
         }
       };
@@ -650,12 +777,81 @@
       const applyTheme = () => {
         const theme = themes.find(item => item.id === currentTheme) || themes[0];
         document.documentElement.dataset.theme = theme.id;
+        document.documentElement.style.colorScheme = theme.scheme || 'dark';
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme.color);
         if (themeText) themeText.textContent = t('theme_prefix') + ': ' + theme.name;
         if (themeBtn) {
           themeBtn.title = t('theme_prefix') + ': ' + theme.name;
           themeBtn.setAttribute('aria-label', t('theme_prefix') + ': ' + theme.name);
+        }
+        if (themeMenu) {
+          $$('.theme-option', themeMenu).forEach(btn => {
+            const active = btn.dataset.themeId === theme.id;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+        }
+      };
+
+      const setTheme = (id, animate) => {
+        const theme = themes.find(item => item.id === id);
+        if (!theme) return false;
+        currentTheme = theme.id;
+        store.set('theme', currentTheme);
+        if (animate) {
+          document.documentElement.classList.add('theme-switching');
+          window.clearTimeout(themeSwitchTimer);
+          themeSwitchTimer = window.setTimeout(() => {
+            document.documentElement.classList.remove('theme-switching');
+          }, 460);
+        }
+        applyTheme();
+        return true;
+      };
+
+      const closeThemeMenu = () => {
+        if (!themeMenu) return;
+        themeMenu.hidden = true;
+        if (themeBtn) themeBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      if (themeMenu) {
+        themes.forEach(theme => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'theme-option';
+          option.dataset.themeId = theme.id;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+          option.title = theme.name;
+
+          const swatch = document.createElement('span');
+          swatch.className = 'theme-swatch';
+          swatch.setAttribute('aria-hidden', 'true');
+          swatch.style.background = 'linear-gradient(135deg, ' + theme.swatch[0] + ' 0 38%, ' + theme.swatch[1] + ' 38% 61%, ' + theme.swatch[2] + ' 61% 81%, ' + theme.swatch[3] + ' 81% 100%)';
+
+          const label = document.createElement('span');
+          label.textContent = theme.name;
+          option.append(swatch, label);
+          option.addEventListener('click', () => {
+            setTheme(theme.id, true);
+            closeThemeMenu();
+          });
+          themeMenu.appendChild(option);
+        });
+      }
+
+      let xmasOn = store.get('xmas') === '1';
+
+      const applyXmas = () => {
+        document.documentElement.classList.toggle('is-newyear', xmasOn);
+        if (xmasToggle) xmasToggle.setAttribute('aria-pressed', String(xmasOn));
+        if (xmasText) xmasText.textContent = t(xmasOn ? 'xmas_on' : 'xmas_off');
+        if (xmasToggle) {
+          const label = t('xmas_title') + ' (' + t(xmasOn ? 'xmas_on' : 'xmas_off') + ')';
+          xmasToggle.title = label;
+          xmasToggle.setAttribute('aria-label', label);
         }
       };
 
@@ -667,10 +863,27 @@
         });
         updateModeText();
         applyTheme();
+        applyXmas();
         if (langText) langText.textContent = t('lang_btn');
         if (refreshBtn) {
           refreshBtn.title = t('refresh_art');
           refreshBtn.setAttribute('aria-label', t('refresh_art'));
+        }
+        if (heroPrompt) {
+          heroPrompt.title = t('prompt_shell');
+          heroPrompt.setAttribute('aria-label', t('prompt_shell'));
+        }
+        if (toTop) {
+          toTop.title = t('to_top');
+          toTop.setAttribute('aria-label', t('to_top'));
+        }
+        if (nekoPet) {
+          nekoPet.title = t('neko_pet');
+          nekoPet.setAttribute('aria-label', t('neko_pet'));
+        }
+        if (paletteToggle) {
+          paletteToggle.title = t('palette_open');
+          paletteToggle.setAttribute('aria-label', t('palette_open'));
         }
       };
 
@@ -831,12 +1044,17 @@
         });
       }
 
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          const index = themes.findIndex(item => item.id === currentTheme);
-          currentTheme = themes[(index + 1) % themes.length].id;
-          store.set('theme', currentTheme);
-          applyTheme();
+      if (themeBtn && themeMenu) {
+        themeBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const willOpen = themeMenu.hidden;
+          themeMenu.hidden = !willOpen;
+          themeBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('click', (event) => {
+          if (!themeMenu.hidden && !themeMenu.contains(event.target) && !themeBtn.contains(event.target)) {
+            closeThemeMenu();
+          }
         });
       }
 
@@ -968,6 +1186,7 @@
         const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         if (scrollBar) scrollBar.style.transform = 'scaleX(' + progress + ')';
         if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 12);
+        if (toTop) toTop.classList.toggle('is-visible', window.scrollY > 620);
         updateActiveNav();
       };
 
@@ -1003,6 +1222,817 @@
           bar.style.setProperty('--d', (Math.random() * 1.8).toFixed(2) + 's');
           bar.style.setProperty('--c', palette[i % palette.length]);
           signalBars.appendChild(bar);
+        }
+      }
+
+      // Mini terminal: open from the hero prompt or with Ctrl+`.
+      const term = $('#term');
+      const termBody = $('#term-body');
+      const termForm = $('#term-form');
+      const termInput = $('#term-input');
+      const termClose = $('#term-close');
+      const termHistory = [];
+      let termHistoryIndex = 0;
+      let termBooted = false;
+
+      const termPrint = (text, cls) => {
+        if (!termBody) return;
+        String(text).split('\n').forEach(lineText => {
+          const line = document.createElement('div');
+          line.className = 'term-line' + (cls ? ' ' + cls : '');
+          line.textContent = lineText;
+          termBody.appendChild(line);
+        });
+        termBody.scrollTop = termBody.scrollHeight;
+      };
+
+      const closeTerm = () => {
+        if (!term || term.hidden) return;
+        term.classList.remove('is-open');
+        if (!lightbox || lightbox.hidden) document.body.style.overflow = '';
+        window.setTimeout(() => {
+          if (!term.classList.contains('is-open')) term.hidden = true;
+        }, 180);
+      };
+
+      const openTerm = () => {
+        if (!term) return;
+        term.hidden = false;
+        requestAnimationFrame(() => term.classList.add('is-open'));
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => { if (termInput) termInput.focus(); }, 60);
+        if (!termBooted) {
+          termBooted = true;
+          const ru = currentLang === 'ru';
+          termPrint(ru
+            ? 'MBKCHEL shell v1.0 - введи «help», чтобы увидеть команды.'
+            : 'MBKCHEL shell v1.0 - type "help" to see available commands.', 'is-muted');
+        }
+      };
+
+      const printSysprint = () => {
+        termPrint('--- SysPrint ---', 'is-accent');
+        const logo = [
+          '         ..    ....    ..',
+          '       .++++    ----  ----',
+          '        ++++    --------',
+          '     +++++++++++++------',
+          '    +++++++++++++++----   +++',
+          '         ----       ---- ++++',
+          '       ----.         ---++++',
+          '.----------            ++++++++',
+          ' --------++          ++++++++++',
+          '    -----++++       .++++',
+          '   ----  ++++----------------',
+          '    --    ++++*-------------',
+          '        .+++++++    ----',
+          '       +++++ ++++    ----'
+        ];
+        const themeName = (themes.find(item => item.id === currentTheme) || themes[0]).name;
+        const info = [
+          'mbkchel@IuseNixOSbtw',
+          'Name: MBKCHEL',
+          'Role: Rust Developer',
+          'OS: NixOS 26.11 (kernel 6.18.70)',
+          'Host: IuseNixOSbtw',
+          'WM: Niri (Wayland) · Shell: fish',
+          'CPU: Ryzen 5 5600 (6C/12T)',
+          'GPU: RTX 4060 Ti 8GB',
+          'RAM: 32 GB · Swap: 16 GB',
+          'Stack: Rust · Python · CLI · Low-level',
+          'Projects: SysPrint · FeRoX · RNAC · SysPMF',
+          'GitHub: github.com/MBKCHEL',
+          'Telegram: t.me/mbkchel',
+          'Uptime: 22m · Theme: ' + themeName + ' · Fetch: SysPrint'
+        ];
+        logo.forEach((logoLine, i) => {
+          if (!termBody) return;
+          const row = document.createElement('div');
+          row.className = 'term-line term-sys-line';
+          const left = document.createElement('span');
+          left.className = 'term-sys-logo';
+          left.textContent = logoLine.padEnd(33, ' ');
+          const right = document.createElement('span');
+          const infoText = info[i] || '';
+          right.className = 'term-sys-info';
+          if (i === 0) {
+            right.classList.add('term-sys-head');
+            right.textContent = infoText;
+          } else {
+            const splitAt = infoText.indexOf(':');
+            if (splitAt !== -1) {
+              const key = document.createElement('span');
+              key.className = 'term-sys-key';
+              key.textContent = infoText.slice(0, splitAt + 1);
+              const val = document.createElement('span');
+              val.className = 'term-sys-val' + (infoText.slice(0, splitAt) === 'GitHub' || infoText.slice(0, splitAt) === 'Telegram' ? ' is-link' : '');
+              val.textContent = infoText.slice(splitAt + 1);
+              right.append(key, val);
+            } else {
+              right.textContent = infoText;
+            }
+          }
+          row.append(left, right);
+          termBody.appendChild(row);
+        });
+        if (termBody) termBody.scrollTop = termBody.scrollHeight;
+      };
+
+      const runTermCommand = (raw) => {
+        const line = raw.trim();
+        if (!line) return;
+        const parts = line.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+        const arg = parts.slice(1).join(' ');
+        const ru = currentLang === 'ru';
+
+        switch (cmd) {
+          case 'help': {
+            termPrint(ru ? 'Доступные команды:' : 'Available commands:', 'is-accent');
+            const rows = [
+              ['help', ru ? 'этот список' : 'show this list'],
+              ['whoami', ru ? 'кто я' : 'who am i'],
+              ['sysprint', ru ? 'карточка про меня (мой фетч)' : 'about me card (my fetch)'],
+              ['ls', ru ? 'разделы сайта' : 'site sections'],
+              ['projects', 'GitHub projects'],
+              ['theme [name|next]', ru ? 'сменить тему' : 'switch theme'],
+              ['lang [en|ru]', ru ? 'сменить язык' : 'switch language'],
+              ['mode [toggle]', ru ? 'режим галереи' : 'art gallery mode'],
+              ['art', ru ? 'новый арт' : 'fresh art in gallery'],
+              ['date', ru ? 'текущее время' : 'current time'],
+              ['echo <text>', ru ? 'повторить текст' : 'repeat text'],
+              ['clear', ru ? 'очистить экран' : 'clear screen'],
+              ['exit', ru ? 'закрыть терминал' : 'close terminal']
+            ];
+            rows.forEach(([name, desc]) => termPrint('  ' + name.padEnd(19) + desc));
+            break;
+          }
+          case 'whoami':
+            termPrint('MBKCHEL - Rust developer · NixOS + Niri · CLI & low-level', 'is-ok');
+            break;
+          case 'sysprint':
+            printSysprint();
+            break;
+          case 'ls':
+            termPrint('projects/  stack/  achievements/  gallery/  links/', 'is-accent');
+            break;
+          case 'projects':
+            termPrint([
+              '01  SysPrint  - ASCII system info fetcher in Rust',
+              '    https://github.com/MBKCHEL/SysPrint',
+              '02  FeRoX     - Rust OS kernel from scratch',
+              '    https://github.com/MBKCHEL/FeRoX',
+              '03  RNAC      - Rust notes & cheatsheets for Obsidian',
+              '    https://github.com/MBKCHEL/RNAC',
+              '04  SysPMF    - minimalist CLI audio player',
+              '    https://github.com/MBKCHEL/SysPMF'
+            ].join('\n'));
+            break;
+          case 'theme': {
+            const wanted = arg.trim().toLowerCase();
+            if (!wanted) {
+              termPrint((ru ? 'Текущая тема: ' : 'Current theme: ') + currentTheme, 'is-accent');
+              termPrint((ru ? 'Доступно: ' : 'Available: ') + themes.map(item => item.id).join(', '));
+              break;
+            }
+            if (wanted === 'next') {
+              const index = themes.findIndex(item => item.id === currentTheme);
+              const next = themes[(index + 1) % themes.length];
+              setTheme(next.id, true);
+              termPrint('theme -> ' + next.id, 'is-ok');
+              break;
+            }
+            if (setTheme(wanted, true)) {
+              termPrint('theme -> ' + wanted, 'is-ok');
+            } else {
+              termPrint((ru ? 'Нет такой темы: ' : 'No such theme: ') + arg + '. ' + (ru ? 'Попробуй: ' : 'Try: ') + themes.map(item => item.id).join(', '), 'is-error');
+            }
+            break;
+          }
+          case 'lang': {
+            const wanted = arg.trim().toLowerCase();
+            if (wanted === 'en' || wanted === 'ru') {
+              currentLang = wanted;
+            } else if (!wanted) {
+              currentLang = currentLang === 'en' ? 'ru' : 'en';
+            } else {
+              termPrint('lang: expected en or ru', 'is-error');
+              break;
+            }
+            store.set('lang', currentLang);
+            applyLang();
+            termPrint('lang -> ' + currentLang.toUpperCase(), 'is-ok');
+            break;
+          }
+          case 'mode': {
+            if (arg.trim().toLowerCase() === 'toggle') toggleMode();
+            termPrint((ru ? 'Режим галереи: ' : 'Gallery mode: ') + currentMode, 'is-accent');
+            break;
+          }
+          case 'art':
+          case 'neko':
+            closeTerm();
+            loadArt();
+            {
+              const gallery = $('#gallery');
+              if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
+            }
+            break;
+          case 'date':
+            termPrint(new Date().toString());
+            break;
+          case 'echo':
+            termPrint(arg);
+            break;
+          case 'clear':
+            if (termBody) termBody.innerHTML = '';
+            break;
+          case 'sudo':
+            termPrint('mbkchel is not in the sudoers file. This incident will be reported.', 'is-error');
+            break;
+          case 'exit':
+            closeTerm();
+            break;
+          default:
+            termPrint('zsh: command not found: ' + parts[0] + ' - ' + (ru ? 'введи «help»' : 'type "help"'), 'is-error');
+        }
+      };
+
+      if (heroPrompt) {
+        heroPrompt.addEventListener('click', openTerm);
+        heroPrompt.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openTerm();
+          }
+        });
+      }
+      if (termClose) termClose.addEventListener('click', closeTerm);
+      if (term) {
+        term.addEventListener('click', (event) => {
+          if (event.target === term) closeTerm();
+        });
+      }
+      if (termForm && termInput) {
+        termForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const value = termInput.value;
+          termPrint('mbkchel@IuseNixOSbtw:~$ ' + value, 'is-cmd');
+          if (value.trim()) {
+            termHistory.push(value);
+            termHistoryIndex = termHistory.length;
+          }
+          termInput.value = '';
+          runTermCommand(value);
+        });
+        termInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Tab') {
+            event.preventDefault();
+            const current = termInput.value.trim();
+            const tokens = current.split(/\s+/);
+            const knownCommands = ['help', 'whoami', 'sysprint', 'ls', 'projects', 'theme', 'lang', 'mode', 'art', 'neko', 'date', 'echo', 'clear', 'sudo', 'exit'];
+            if (tokens.length <= 1) {
+              const prefix = (tokens[0] || '').toLowerCase();
+              const matches = knownCommands.filter(c => c.indexOf(prefix) === 0);
+              if (matches.length === 1) {
+                termInput.value = matches[0] + ' ';
+              } else if (matches.length > 1) {
+                termPrint('  ' + matches.join('  '), 'is-muted');
+              }
+            } else if (tokens[0].toLowerCase() === 'theme') {
+              const prefix = (tokens[1] || '').toLowerCase();
+              const matches = ['next'].concat(themes.map(item => item.id)).filter(id => id.indexOf(prefix) === 0);
+              if (matches.length === 1) {
+                termInput.value = 'theme ' + matches[0];
+              } else if (matches.length > 1) {
+                termPrint('  ' + matches.join('  '), 'is-muted');
+              }
+            } else if (tokens[0].toLowerCase() === 'lang') {
+              const prefix = (tokens[1] || '').toLowerCase();
+              const matches = ['en', 'ru'].filter(id => id.indexOf(prefix) === 0);
+              if (matches.length === 1) termInput.value = 'lang ' + matches[0];
+              else if (matches.length > 1) termPrint('  ' + matches.join('  '), 'is-muted');
+            } else if (tokens[0].toLowerCase() === 'mode') {
+              const prefix = (tokens[1] || '').toLowerCase();
+              if ('toggle'.indexOf(prefix) === 0) termInput.value = 'mode toggle';
+            }
+            return;
+          }
+          if (event.key === 'ArrowUp' && termHistory.length) {
+            event.preventDefault();
+            termHistoryIndex = Math.max(0, termHistoryIndex - 1);
+            termInput.value = termHistory[termHistoryIndex] || '';
+          } else if (event.key === 'ArrowDown' && termHistory.length) {
+            event.preventDefault();
+            termHistoryIndex = Math.min(termHistory.length, termHistoryIndex + 1);
+            termInput.value = termHistoryIndex >= termHistory.length ? '' : (termHistory[termHistoryIndex] || '');
+          }
+        });
+      }
+      document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey && (event.code === 'Backquote' || event.key === '`')) {
+          event.preventDefault();
+          if (term && term.hidden) openTerm(); else closeTerm();
+          return;
+        }
+        if (event.key === 'Escape') {
+          if (themeMenu && !themeMenu.hidden) closeThemeMenu();
+          if (term && !term.hidden) closeTerm();
+        }
+      });
+
+      // Pixel neko companion: click to pet.
+      const nekoLines = {
+        en: [
+          'nya~',
+          'purr...',
+          'meow',
+          'compile ok',
+          'nix flake check ✓',
+          'pet the cat, ship the code',
+          "don't touch my terminal",
+          'Rust > everything',
+          'I use NixOS btw',
+          'borrow checker approved',
+          'no warnings, only purrs',
+          'cargo build --release',
+          'niri workspaces look cozy',
+          'one more pet?',
+          'headpat accepted',
+          'sudo pet me',
+          'cat /dev/cat',
+          'fish shell tastes good',
+          'RTX purrs quietly',
+          '42 tabs open, still fine',
+          'wake me for the merge window',
+          'kernel patch nap',
+          'rm -rf stress',
+          'git commit -m "meow"',
+          'segfault? not on my watch',
+          'cozy terminal vibes',
+          'i approve this commit',
+          'one flake, zero worries'
+        ],
+        ru: [
+          'ня~',
+          'мурр...',
+          'мяу',
+          'компиляция ок',
+          'nix flake check ✓',
+          'погладь кота - задеплой код',
+          'не трогай мой терминал',
+          'Rust > всё остальное',
+          'я использую NixOS, кстати',
+          'borrow checker одобряет',
+          'ноль ворнингов, только мурчание',
+          'cargo build --release',
+          'niri - уютные воркспейсы',
+          'ещё разок погладить?',
+          'хедпат принят',
+          'sudo погладить кота',
+          'cat /dev/cat',
+          'fish на вкус как рыба',
+          'RTX тихонько мурчит',
+          '42 вкладки - норм',
+          'разбуди меня на merge window',
+          'вздремнуть после патча ядра',
+          'rm -rf стресс',
+          'git commit -m "мяу"',
+          'segfault? не на моём вахте',
+          'уютные терминальные вайбы',
+          'котик одобряет этот коммит',
+          'один флейк - и ноль забот'
+        ]
+      };
+      let nekoTimer = null;
+      let nekoLast = '';
+      let nekoStreak = 0;
+      let nekoStreakTimer = null;
+      const petNeko = (overrideLine) => {
+        if (!nekoPet) return;
+        let line = overrideLine;
+        const ru = currentLang === 'ru';
+        if (!line) {
+          nekoStreak += 1;
+          window.clearTimeout(nekoStreakTimer);
+          nekoStreakTimer = window.setTimeout(() => { nekoStreak = 0; }, 1500);
+          if (nekoStreak === 5) {
+            line = ru ? 'мурр... ты меня залюбил' : 'purr... you are spoiling me';
+          } else if (nekoStreak === 10) {
+            line = ru ? 'мяу! хватит, я в нирване' : 'meow! okay, i am in heaven';
+          } else if (nekoStreak === 15) {
+            line = ru ? 'ладно, секрет: ↑↑↓↓←→←→BA' : 'fine, secret: ↑↑↓↓←→←→BA';
+          } else {
+            const pool = nekoLines[currentLang] || nekoLines.en;
+            line = pool[Math.floor(Math.random() * pool.length)];
+            if (line === nekoLast && pool.length > 1) {
+              line = pool[(pool.indexOf(line) + 1) % pool.length];
+            }
+          }
+        }
+        nekoLast = line;
+        if (nekoBubble) nekoBubble.textContent = line;
+        nekoPet.classList.remove('is-petted');
+        void nekoPet.offsetWidth;
+        nekoPet.classList.add('is-talking', 'is-petted');
+        window.clearTimeout(nekoTimer);
+        nekoTimer = window.setTimeout(() => nekoPet.classList.remove('is-talking'), 2400);
+        window.setTimeout(() => nekoPet.classList.remove('is-petted'), 520);
+        const heartCount = nekoStreak >= 5 ? 5 : 3;
+        for (let i = 0; i < heartCount; i += 1) {
+          const heart = document.createElement('span');
+          heart.className = 'neko-heart';
+          heart.textContent = i % 2 ? '✦' : '♥';
+          heart.style.setProperty('--dx', (Math.random() * 44 - 22).toFixed(0) + 'px');
+          heart.style.animationDelay = (i * 0.08).toFixed(2) + 's';
+          heart.addEventListener('animationend', () => heart.remove());
+          nekoPet.appendChild(heart);
+        }
+      };
+      if (nekoPet) {
+        nekoPet.addEventListener('click', () => petNeko());
+      }
+
+      // Toast notifications.
+      const toastEl = $('#toast');
+      let toastTimer = null;
+      const showToast = (message) => {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 1900);
+      };
+
+      // Spotlight that follows the cursor on cards.
+      $$('.project-card, .soc, .tier').forEach(card => {
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (event.clientX - rect.left).toFixed(0) + 'px');
+          card.style.setProperty('--my', (event.clientY - rect.top).toFixed(0) + 'px');
+        });
+      });
+
+      // Typewriter effect in the hero prompt.
+      const promptCmd = heroPrompt ? $('.prompt-main .cmd', heroPrompt) : null;
+      if (promptCmd && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const promptWords = ['whoami', 'sysprint', 'ls projects', 'cat about.md'];
+        let wordIndex = 0;
+        let charCount = promptWords[0].length;
+        let deleting = true;
+        const typeTick = () => {
+          const word = promptWords[wordIndex];
+          if (deleting) {
+            charCount -= 1;
+            if (charCount <= 0) {
+              charCount = 0;
+              deleting = false;
+              wordIndex = (wordIndex + 1) % promptWords.length;
+              promptCmd.textContent = '';
+              window.setTimeout(typeTick, 420);
+              return;
+            }
+          } else {
+            charCount += 1;
+            if (charCount >= word.length) {
+              charCount = word.length;
+              deleting = true;
+              promptCmd.textContent = word;
+              window.setTimeout(typeTick, 2300);
+              return;
+            }
+          }
+          promptCmd.textContent = word.slice(0, charCount);
+          window.setTimeout(typeTick, deleting ? 42 : 85);
+        };
+        window.setTimeout(typeTick, 2400);
+      }
+
+      // Command palette (Ctrl+K).
+      const palette = $('#palette');
+      const paletteInput = $('#palette-input');
+      const paletteList = $('#palette-list');
+      let paletteItems = [];
+      let paletteActive = 0;
+
+      const getPaletteActions = () => {
+        const ru = currentLang === 'ru';
+        const nav = [
+          { id: 'projects', en: 'Projects', ru: 'Проекты', icon: '01' },
+          { id: 'stack', en: 'Tech Stack', ru: 'Стек', icon: '02' },
+          { id: 'achievements', en: 'Achievements', ru: 'Достижения', icon: '03' },
+          { id: 'gallery', en: 'Art Gallery', ru: 'Галерея', icon: '04' },
+          { id: 'links', en: 'Links', ru: 'Ссылки', icon: '05' }
+        ];
+        const actions = nav.map(item => ({
+          group: ru ? 'Перейти' : 'Navigate',
+          label: ru ? item.ru : item.en,
+          hint: '#' + item.id,
+          icon: item.icon,
+          run: () => {
+            const section = document.getElementById(item.id);
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+          }
+        }));
+        actions.push(
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Открыть терминал' : 'Open terminal',
+            hint: 'Ctrl+`',
+            icon: '>_',
+            run: () => { window.setTimeout(openTerm, 120); }
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Новый арт' : 'New art',
+            hint: 'gallery',
+            icon: '↻',
+            run: () => {
+              loadArt();
+              const gallery = $('#gallery');
+              if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
+              showToast(ru ? 'Загружаю новый арт...' : 'Loading new art...');
+            }
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Погладить кота' : 'Pet the cat',
+            hint: 'neko',
+            icon: '♥',
+            run: () => petNeko()
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Сменить язык' : 'Switch language',
+            hint: ru ? 'RU -> EN' : 'EN -> RU',
+            icon: '文',
+            run: () => {
+              currentLang = currentLang === 'en' ? 'ru' : 'en';
+              store.set('lang', currentLang);
+              applyLang();
+              showToast((currentLang === 'ru' ? 'Язык: ' : 'Language: ') + currentLang.toUpperCase());
+            }
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Сменить режим артов' : 'Switch art mode',
+            hint: currentMode,
+            icon: '✦',
+            run: () => {
+              toggleMode();
+              showToast((currentLang === 'ru' ? 'Режим: ' : 'Mode: ') + currentMode);
+            }
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: xmasOn
+              ? (ru ? 'Выключить новогодний режим' : 'Turn off New Year mode')
+              : (ru ? 'Включить новогодний режим' : 'Turn on New Year mode'),
+            hint: '❄',
+            icon: '❄',
+            run: () => toggleXmas()
+          }
+        );
+        themes.forEach(theme => {
+          actions.push({
+            group: ru ? 'Тема' : 'Theme',
+            label: theme.name,
+            hint: currentTheme === theme.id ? (ru ? 'сейчас' : 'current') : 'theme',
+            icon: '◐',
+            color: theme.swatch[1],
+            run: () => {
+              setTheme(theme.id, true);
+              showToast((currentLang === 'ru' ? 'Тема: ' : 'Theme: ') + theme.name);
+            }
+          });
+        });
+        return actions;
+      };
+
+      const renderPalette = (query) => {
+        if (!paletteList) return;
+        const q = (query || '').trim().toLowerCase();
+        const all = getPaletteActions().filter(action =>
+          !q || action.label.toLowerCase().indexOf(q) !== -1 || action.group.toLowerCase().indexOf(q) !== -1
+        );
+        paletteItems = all;
+        paletteActive = 0;
+        paletteList.innerHTML = '';
+        if (!all.length) {
+          const empty = document.createElement('div');
+          empty.className = 'palette-empty';
+          empty.textContent = currentLang === 'ru' ? 'Ничего не найдено' : 'Nothing found';
+          paletteList.appendChild(empty);
+          return;
+        }
+        let lastGroup = '';
+        all.forEach((action, index) => {
+          if (action.group !== lastGroup) {
+            lastGroup = action.group;
+            const group = document.createElement('div');
+            group.className = 'palette-group';
+            group.textContent = action.group;
+            paletteList.appendChild(group);
+          }
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'palette-item' + (index === 0 ? ' is-active' : '');
+          item.setAttribute('role', 'option');
+          item.dataset.index = String(index);
+          if (action.color) item.style.setProperty('--palette-accent', action.color);
+
+          const icon = document.createElement('span');
+          icon.className = 'palette-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = action.icon;
+          const label = document.createElement('span');
+          label.className = 'palette-label';
+          label.textContent = action.label;
+          const hint = document.createElement('span');
+          hint.className = 'palette-hint';
+          hint.textContent = action.hint || '';
+          item.append(icon, label, hint);
+
+          item.addEventListener('pointerenter', () => {
+            paletteActive = index;
+            updatePaletteActive();
+          });
+          item.addEventListener('click', () => {
+            runPaletteItem(index);
+          });
+          paletteList.appendChild(item);
+        });
+      };
+
+      const updatePaletteActive = () => {
+        if (!paletteList) return;
+        $$('.palette-item', paletteList).forEach(item => {
+          const active = Number(item.dataset.index) === paletteActive;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-selected', String(active));
+          if (active) item.scrollIntoView({ block: 'nearest' });
+        });
+      };
+
+      const closePalette = () => {
+        if (!palette || palette.hidden) return;
+        palette.classList.remove('is-open');
+        window.setTimeout(() => {
+          if (!palette.classList.contains('is-open')) palette.hidden = true;
+        }, 180);
+      };
+
+      const openPalette = () => {
+        if (!palette) return;
+        closeThemeMenu();
+        palette.hidden = false;
+        requestAnimationFrame(() => palette.classList.add('is-open'));
+        if (paletteInput) {
+          paletteInput.value = '';
+          renderPalette('');
+          window.setTimeout(() => paletteInput.focus(), 40);
+        }
+      };
+
+      const runPaletteItem = (index) => {
+        const action = paletteItems[index];
+        if (!action) return;
+        closePalette();
+        action.run();
+      };
+
+      if (paletteInput) {
+        paletteInput.addEventListener('input', () => renderPalette(paletteInput.value));
+      }
+      if (palette) {
+        palette.addEventListener('click', (event) => {
+          if (event.target === palette) closePalette();
+        });
+      }
+      if (paletteToggle) {
+        paletteToggle.addEventListener('click', () => {
+          if (palette && palette.hidden) openPalette(); else closePalette();
+        });
+      }
+      document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          if (palette && palette.hidden) openPalette(); else closePalette();
+          return;
+        }
+        if (palette && !palette.hidden) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closePalette();
+          } else if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            if (paletteItems.length) {
+              paletteActive = (paletteActive + 1) % paletteItems.length;
+              updatePaletteActive();
+            }
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (paletteItems.length) {
+              paletteActive = (paletteActive - 1 + paletteItems.length) % paletteItems.length;
+              updatePaletteActive();
+            }
+          } else if (event.key === 'Enter') {
+            event.preventDefault();
+            runPaletteItem(paletteActive);
+          }
+        }
+      });
+
+      // Hidden easter egg: type "nix" anywhere outside inputs.
+      let secretBuffer = '';
+      document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const target = event.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+        if (event.key.length !== 1) return;
+        secretBuffer = (secretBuffer + event.key.toLowerCase()).slice(-8);
+        if (secretBuffer.endsWith('nix')) {
+          secretBuffer = '';
+          petNeko(currentLang === 'ru' ? 'я использую NixOS, кстати ❄' : 'I use NixOS btw ❄');
+          showToast(currentLang === 'ru' ? '❄ NixOS detected' : '❄ NixOS detected');
+        }
+      });
+
+      // Konami code: paper confetti + cat reaction.
+      const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+      let konamiIndex = 0;
+      const launchConfetti = () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        const layer = document.createElement('div');
+        layer.className = 'fx-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        const glyphs = ['♥', '✦', '❄', '★', '◆', '●', 'M', 'R'];
+        const colors = ['var(--rust)', 'var(--teal)', 'var(--mustard)', 'var(--cobalt)', 'var(--plum)', 'var(--green)'];
+        for (let i = 0; i < 42; i += 1) {
+          const piece = document.createElement('span');
+          piece.className = 'fx-particle';
+          piece.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          piece.style.left = (Math.random() * 100).toFixed(1) + 'vw';
+          piece.style.setProperty('--c', colors[i % colors.length]);
+          piece.style.setProperty('--size', (0.55 + Math.random() * 0.85).toFixed(2) + 'rem');
+          piece.style.setProperty('--dur', (2.3 + Math.random() * 1.9).toFixed(2) + 's');
+          piece.style.setProperty('--delay', (Math.random() * 0.7).toFixed(2) + 's');
+          piece.style.setProperty('--drift', (Math.random() * 160 - 80).toFixed(0) + 'px');
+          piece.style.setProperty('--spin', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+          layer.appendChild(piece);
+        }
+        document.body.appendChild(layer);
+        window.setTimeout(() => layer.remove(), 5200);
+      };
+      document.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const target = event.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (key === konamiCode[konamiIndex]) {
+          konamiIndex += 1;
+          if (konamiIndex === konamiCode.length) {
+            konamiIndex = 0;
+            const ru = currentLang === 'ru';
+            launchConfetti();
+            petNeko(ru ? 'конами! ты легенда ✦' : 'konami! you are a legend ✦');
+            showToast(ru ? '✦ Konami активирован' : '✦ Konami unlocked');
+          }
+        } else {
+          konamiIndex = key === konamiCode[0] ? 1 : 0;
+        }
+      });
+
+      // New Year mode: snow, garland, neko hat.
+      const toggleXmas = () => {
+        xmasOn = !xmasOn;
+        store.set('xmas', xmasOn ? '1' : '0');
+        applyXmas();
+        showToast(t(xmasOn ? 'xmas_toast_on' : 'xmas_toast_off'));
+        if (xmasOn) {
+          const ru = currentLang === 'ru';
+          launchConfetti();
+          petNeko(ru ? 'с Новым годом! ❄' : 'happy New Year! ❄');
+        }
+      };
+      if (xmasToggle) {
+        xmasToggle.addEventListener('click', toggleXmas);
+      }
+      if (snowLayer) {
+        const snowGlyphs = ['❄', '❄', '❄', '✦', '✧', '*'];
+        for (let i = 0; i < 38; i += 1) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = snowGlyphs[Math.floor(Math.random() * snowGlyphs.length)];
+          flake.style.left = (Math.random() * 100).toFixed(1) + 'vw';
+          flake.style.setProperty('--s', (0.5 + Math.random() * 0.75).toFixed(2) + 'rem');
+          flake.style.setProperty('--o', (0.28 + Math.random() * 0.42).toFixed(2));
+          flake.style.setProperty('--dur', (9 + Math.random() * 12).toFixed(1) + 's');
+          flake.style.setProperty('--delay', (-Math.random() * 18).toFixed(1) + 's');
+          flake.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+          flake.style.setProperty('--spin', (Math.random() * 360 - 180).toFixed(0) + 'deg');
+          snowLayer.appendChild(flake);
         }
       }
 
