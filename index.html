@@ -30,6 +30,19 @@
   <div class="bg" aria-hidden="true">
     <span class="bg-blob bg-blob-a"></span>
     <span class="bg-blob bg-blob-b"></span>
+    <span class="bg-lamp"></span>
+    <div class="bg-ornaments">
+      <span class="bg-ornament" style="--x:6%;--y:14%;--c:var(--rust);--fs:1.15rem;--o:0.22;--dur:14s;--depth:26px">✦</span>
+      <span class="bg-ornament" style="--x:83%;--y:9%;--c:var(--mustard);--fs:0.85rem;--o:0.2;--dur:17s;--del:-4s;--depth:18px">✧</span>
+      <span class="bg-ornament" style="--x:93%;--y:32%;--c:var(--teal);--fs:1.3rem;--o:0.16;--dur:19s;--del:-8s;--depth:34px">◇</span>
+      <span class="bg-ornament" style="--x:12%;--y:48%;--c:var(--cobalt);--fs:1rem;--o:0.18;--dur:15s;--del:-2s;--depth:22px">✳</span>
+      <span class="bg-ornament" style="--x:89%;--y:64%;--c:var(--plum);--fs:1.2rem;--o:0.17;--dur:18s;--del:-6s;--depth:30px">✦</span>
+      <span class="bg-ornament" style="--x:5%;--y:78%;--c:var(--green);--fs:0.9rem;--o:0.18;--dur:16s;--del:-9s;--depth:20px">+</span>
+      <span class="bg-ornament" style="--x:76%;--y:86%;--c:var(--rust);--fs:1rem;--o:0.16;--dur:21s;--del:-3s;--depth:28px">○</span>
+      <span class="bg-ornament" style="--x:30%;--y:8%;--c:var(--teal);--fs:0.75rem;--o:0.18;--dur:15s;--del:-7s;--depth:16px">✦</span>
+      <span class="bg-ornament" style="--x:58%;--y:74%;--c:var(--mustard);--fs:1.05rem;--o:0.13;--dur:20s;--del:-5s;--depth:24px">✧</span>
+      <span class="bg-ornament" style="--x:44%;--y:92%;--c:var(--cobalt);--fs:0.85rem;--o:0.15;--dur:17s;--del:-11s;--depth:32px">△</span>
+    </div>
     <span class="bg-noise"></span>
   </div>
 
@@ -537,6 +550,22 @@
 
   <a id="to-top" class="to-top" href="#top" aria-label="Наверх" title="Наверх">↑</a>
 
+  <button id="arcade-launch" class="arcade-launch" type="button" aria-haspopup="dialog" aria-controls="arcade" aria-label="MBK Arcade - Nix Snake" title="MBK Arcade - Nix Snake">
+    <svg class="arcade-launch-icon" viewBox="0 0 16 12" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="3" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="5" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+      <rect x="9" y="5" width="2" height="4" fill="currentColor"/>
+      <rect x="9" y="3" width="2" height="2" fill="currentColor"/>
+      <rect x="11" y="2" width="4" height="4" fill="currentColor"/>
+      <rect x="12" y="3" width="1" height="1" fill="var(--bg)"/>
+      <rect x="4" y="2" width="1" height="3" fill="var(--mustard)"/>
+      <rect x="3" y="3" width="3" height="1" fill="var(--mustard)"/>
+    </svg>
+    <span class="arcade-launch-label" aria-hidden="true">Arcade</span>
+  </button>
+
   <button id="neko-pet" class="neko-pet" type="button" aria-label="Погладить неко" title="Погладить неко">
     <span id="neko-bubble" class="neko-bubble" aria-live="polite"></span>
     <svg class="neko-svg" viewBox="0 0 14 12" shape-rendering="crispEdges" aria-hidden="true">
@@ -561,6 +590,42 @@
         <kbd class="palette-kbd">esc</kbd>
       </div>
       <div id="palette-list" class="palette-list" role="listbox" aria-label="Команды"></div>
+    </div>
+  </div>
+
+  <div id="arcade" class="arcade" hidden aria-modal="true" role="dialog" aria-label="MBK Arcade - Nix Snake">
+    <div class="arcade-window">
+      <div class="arcade-bar">
+        <span class="arcade-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="arcade-title">MBK-ARCADE // NIX SNAKE</span>
+        <button id="arcade-close" class="arcade-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="arcade-hud" aria-live="polite">
+        <span class="arcade-stat">SCORE <b id="snake-score">00</b></span>
+        <span class="arcade-stat">HI <b id="snake-hi">00</b></span>
+        <span class="arcade-stat">SPEED <b id="snake-speed">01</b></span>
+      </div>
+      <div class="arcade-stage">
+        <canvas id="snake-canvas" class="arcade-canvas" width="420" height="420" tabindex="0" aria-label="Поле игры Nix Snake"></canvas>
+        <div id="snake-overlay" class="arcade-overlay">
+          <div class="arcade-overlay-card">
+            <span id="snake-kicker" class="arcade-kicker">insert coin</span>
+            <strong id="snake-overlay-title" class="arcade-overlay-title">NIX SNAKE</strong>
+            <p id="snake-overlay-text" class="arcade-overlay-text">Arrows or WASD · collect flakes · avoid yourself and the walls</p>
+            <button id="snake-start" class="snake-start-btn" type="button">▶ Play</button>
+          </div>
+        </div>
+      </div>
+      <div class="arcade-foot">
+        <div class="arcade-pad" aria-label="Управление">
+          <button class="pad-btn pad-up" type="button" data-dir="up" aria-label="Вверх">↑</button>
+          <button class="pad-btn pad-left" type="button" data-dir="left" aria-label="Влево">←</button>
+          <button class="pad-btn pad-down" type="button" data-dir="down" aria-label="Вниз">↓</button>
+          <button class="pad-btn pad-right" type="button" data-dir="right" aria-label="Вправо">→</button>
+        </div>
+        <div class="arcade-keys" aria-hidden="true"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>WASD / P</span></div>
+        <button id="snake-pause" class="arcade-btn" type="button" disabled>⏸ Pause</button>
+      </div>
     </div>
   </div>
 
@@ -606,6 +671,20 @@
       const xmasToggle = $('#xmas-toggle');
       const xmasText = $('#xmas-text');
       const snowLayer = $('#snow-layer');
+      const arcadeEl = $('#arcade');
+      const arcadeLaunch = $('#arcade-launch');
+      const arcadeClose = $('#arcade-close');
+      const snakeCanvas = $('#snake-canvas');
+      const snakeScoreEl = $('#snake-score');
+      const snakeHiEl = $('#snake-hi');
+      const snakeSpeedEl = $('#snake-speed');
+      const snakeOverlay = $('#snake-overlay');
+      const snakeKicker = $('#snake-kicker');
+      const snakeOverlayTitle = $('#snake-overlay-title');
+      const snakeOverlayText = $('#snake-overlay-text');
+      const snakeStart = $('#snake-start');
+      const snakePause = $('#snake-pause');
+      let arcadeRefreshLang = null;
 
       const store = {
         get(key) {
@@ -864,6 +943,7 @@
         updateModeText();
         applyTheme();
         applyXmas();
+        if (arcadeRefreshLang) arcadeRefreshLang();
         if (langText) langText.textContent = t('lang_btn');
         if (refreshBtn) {
           refreshBtn.title = t('refresh_art');
@@ -1359,6 +1439,7 @@
               ['lang [en|ru]', ru ? 'сменить язык' : 'switch language'],
               ['mode [toggle]', ru ? 'режим галереи' : 'art gallery mode'],
               ['art', ru ? 'новый арт' : 'fresh art in gallery'],
+              ['snake', ru ? 'мини-игра Nix Snake' : 'Nix Snake mini-game'],
               ['date', ru ? 'текущее время' : 'current time'],
               ['echo <text>', ru ? 'повторить текст' : 'repeat text'],
               ['clear', ru ? 'очистить экран' : 'clear screen'],
@@ -1438,6 +1519,11 @@
               if (gallery) gallery.scrollIntoView({ behavior: 'smooth' });
             }
             break;
+          case 'snake':
+          case 'arcade':
+            closeTerm();
+            openArcade();
+            break;
           case 'date':
             termPrint(new Date().toString());
             break;
@@ -1490,7 +1576,7 @@
             event.preventDefault();
             const current = termInput.value.trim();
             const tokens = current.split(/\s+/);
-            const knownCommands = ['help', 'whoami', 'sysprint', 'ls', 'projects', 'theme', 'lang', 'mode', 'art', 'neko', 'date', 'echo', 'clear', 'sudo', 'exit'];
+            const knownCommands = ['help', 'whoami', 'sysprint', 'ls', 'projects', 'theme', 'lang', 'mode', 'art', 'neko', 'snake', 'arcade', 'date', 'echo', 'clear', 'sudo', 'exit'];
             if (tokens.length <= 1) {
               const prefix = (tokens[0] || '').toLowerCase();
               const matches = knownCommands.filter(c => c.indexOf(prefix) === 0);
@@ -1516,6 +1602,7 @@
               const prefix = (tokens[1] || '').toLowerCase();
               if ('toggle'.indexOf(prefix) === 0) termInput.value = 'mode toggle';
             }
+
             return;
           }
           if (event.key === 'ArrowUp' && termHistory.length) {
@@ -1530,6 +1617,7 @@
         });
       }
       document.addEventListener('keydown', (event) => {
+        if (arcadeEl && !arcadeEl.hidden) return;
         if (event.ctrlKey && (event.code === 'Backquote' || event.key === '`')) {
           event.preventDefault();
           if (term && term.hidden) openTerm(); else closeTerm();
@@ -1664,14 +1752,55 @@
         toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 1900);
       };
 
-      // Spotlight that follows the cursor on cards.
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // Spotlight + gentle tilt that follow the cursor on cards.
       $$('.project-card, .soc, .tier').forEach(card => {
+        const canTilt = card.classList.contains('project-card') && !reduceMotion && finePointer;
         card.addEventListener('pointermove', (event) => {
           const rect = card.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const py = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
           card.style.setProperty('--mx', (event.clientX - rect.left).toFixed(0) + 'px');
           card.style.setProperty('--my', (event.clientY - rect.top).toFixed(0) + 'px');
+          if (canTilt) {
+            card.style.setProperty('--ry', (px * 5).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', (-py * 5).toFixed(2) + 'deg');
+          }
         });
+        if (canTilt) {
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          });
+        }
       });
+
+      // Mouse parallax for background blobs and paper ornaments.
+      if (!reduceMotion && finePointer) {
+        let parX = 0;
+        let parY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        let parRaf = null;
+        const stepParallax = () => {
+          parX += (targetX - parX) * 0.08;
+          parY += (targetY - parY) * 0.08;
+          document.documentElement.style.setProperty('--px', parX.toFixed(3));
+          document.documentElement.style.setProperty('--py', parY.toFixed(3));
+          if (Math.abs(targetX - parX) > 0.001 || Math.abs(targetY - parY) > 0.001) {
+            parRaf = requestAnimationFrame(stepParallax);
+          } else {
+            parRaf = null;
+          }
+        };
+        window.addEventListener('pointermove', (event) => {
+          targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+          if (!parRaf) parRaf = requestAnimationFrame(stepParallax);
+        }, { passive: true });
+      }
 
       // Typewriter effect in the hero prompt.
       const promptCmd = heroPrompt ? $('.prompt-main .cmd', heroPrompt) : null;
@@ -1706,6 +1835,471 @@
           window.setTimeout(typeTick, deleting ? 42 : 85);
         };
         window.setTimeout(typeTick, 2400);
+      }
+
+      // MBK Arcade: Nix Snake mini-game on a tiny paper canvas.
+      const snakeCtx = snakeCanvas ? snakeCanvas.getContext('2d') : null;
+      const SNAKE_GRID = 21;
+      const SNAKE_CELL = 20;
+      const snake = {
+        open: false,
+        playing: false,
+        paused: false,
+        over: false,
+        started: false,
+        raf: 0,
+        lastTs: 0,
+        acc: 0,
+        tick: 150,
+        dir: { x: 1, y: 0 },
+        nextDir: { x: 1, y: 0 },
+        body: [],
+        food: { x: -1, y: -1 },
+        score: 0,
+        level: 1,
+        hi: 0,
+        overlayMode: null
+      };
+      const storedHi = Number(store.get('snake_hi'));
+      snake.hi = Number.isFinite(storedHi) && storedHi > 0 ? Math.floor(storedHi) : 0;
+
+      const snakeUi = () => {
+        const ru = currentLang === 'ru';
+        return {
+          idleKicker: ru ? 'вставь монетку' : 'insert coin',
+          idleTitle: 'NIX SNAKE',
+          idleText: ru ? 'Стрелки или WASD · собирай флейки · не врезайся в себя и стены' : 'Arrows or WASD · collect flakes · avoid yourself and the walls',
+          idleBtn: ru ? '▶ Играть' : '▶ Play',
+          pausedKicker: ru ? 'пауза' : 'paused',
+          pausedTitle: ru ? 'Передышка' : 'Take a breath',
+          pausedText: ru ? 'Enter или Пробел - продолжить' : 'Enter or Space to continue',
+          pausedBtn: ru ? '▶ Продолжить' : '▶ Resume',
+          overKicker: ru ? 'игра окончена' : 'game over',
+          overTitle: ru ? 'Ой, сегфолт' : 'Segfault!',
+          overText: (score) => ru ? 'Счёт: ' + score + ' · Enter или Пробел - ещё раз' : 'Score: ' + score + ' · Enter or Space to retry',
+          overBtn: ru ? '↻ Ещё раз' : '↻ Retry',
+          pause: ru ? '⏸ Пауза' : '⏸ Pause',
+          resume: ru ? '▶ Продолжить' : '▶ Resume',
+          hiToast: (score) => ru ? '★ Новый рекорд Nix Snake: ' + score : '★ New Nix Snake high score: ' + score,
+          launch: 'MBK Arcade - Nix Snake',
+          board: ru ? 'Поле игры Nix Snake' : 'Nix Snake game board',
+          up: ru ? 'Вверх' : 'Up',
+          down: ru ? 'Вниз' : 'Down',
+          left: ru ? 'Влево' : 'Left',
+          right: ru ? 'Вправо' : 'Right'
+        };
+      };
+
+      const snakeColors = () => {
+        const cs = getComputedStyle(document.documentElement);
+        const read = (name, fallback) => (cs.getPropertyValue(name) || '').trim() || fallback;
+        return {
+          bg: read('--bg-2', '#1a1714'),
+          line: read('--line', 'rgba(241, 233, 220, 0.13)'),
+          teal: read('--teal', '#56b8a6'),
+          green: read('--green', '#8dbd72'),
+          rust: read('--rust', '#e07052'),
+          mustard: read('--mustard', '#e2b04c')
+        };
+      };
+
+      const drawSnake = () => {
+        if (!snakeCtx || !snakeCanvas) return;
+        const ctx = snakeCtx;
+        const size = snakeCanvas.width;
+        const cell = SNAKE_CELL;
+        const colors = snakeColors();
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = colors.bg;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = colors.line;
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= SNAKE_GRID; i += 1) {
+          const p = i * cell + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(p, 0);
+          ctx.lineTo(p, size);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, p);
+          ctx.lineTo(size, p);
+          ctx.stroke();
+        }
+
+        if (snake.food && snake.food.x >= 0) {
+          const cx = snake.food.x * cell + cell / 2;
+          const cy = snake.food.y * cell + cell / 2;
+          ctx.fillStyle = colors.mustard;
+          ctx.fillRect(cx - 2, cy - 7, 4, 14);
+          ctx.fillRect(cx - 7, cy - 2, 14, 4);
+          ctx.fillRect(cx - 4, cy - 4, 8, 8);
+          ctx.fillStyle = colors.bg;
+          ctx.fillRect(cx - 1, cy - 1, 2, 2);
+        }
+
+        const total = snake.body.length;
+        snake.body.forEach((seg, i) => {
+          if (i === 0) {
+            ctx.fillStyle = colors.rust;
+            ctx.fillRect(seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.fillRect(seg.x * cell + 4, seg.y * cell + 4, cell - 8, 3);
+            ctx.fillStyle = colors.bg;
+            const ex = seg.x * cell;
+            const ey = seg.y * cell;
+            if (snake.dir.x === 1) {
+              ctx.fillRect(ex + 12, ey + 4, 4, 4);
+              ctx.fillRect(ex + 12, ey + 12, 4, 4);
+            } else if (snake.dir.x === -1) {
+              ctx.fillRect(ex + 4, ey + 4, 4, 4);
+              ctx.fillRect(ex + 4, ey + 12, 4, 4);
+            } else if (snake.dir.y === -1) {
+              ctx.fillRect(ex + 4, ey + 4, 4, 4);
+              ctx.fillRect(ex + 12, ey + 4, 4, 4);
+            } else {
+              ctx.fillRect(ex + 4, ey + 12, 4, 4);
+              ctx.fillRect(ex + 12, ey + 12, 4, 4);
+            }
+          } else {
+            ctx.fillStyle = i === total - 1 ? colors.green : colors.teal;
+            ctx.fillRect(seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+            ctx.fillRect(seg.x * cell + 4, seg.y * cell + 4, cell - 8, 3);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+            ctx.fillRect(seg.x * cell + cell - 6, seg.y * cell + cell - 6, 3, 3);
+          }
+        });
+      };
+
+      const snakeUpdateHud = () => {
+        if (snakeScoreEl) snakeScoreEl.textContent = String(snake.score).padStart(2, '0');
+        if (snakeHiEl) snakeHiEl.textContent = String(Math.max(snake.hi, snake.score)).padStart(2, '0');
+        if (snakeSpeedEl) snakeSpeedEl.textContent = String(snake.level).padStart(2, '0');
+      };
+
+      const snakePlaceFood = () => {
+        const occupied = new Set(snake.body.map((seg) => seg.x + ',' + seg.y));
+        const free = [];
+        for (let y = 0; y < SNAKE_GRID; y += 1) {
+          for (let x = 0; x < SNAKE_GRID; x += 1) {
+            if (!occupied.has(x + ',' + y)) free.push({ x, y });
+          }
+        }
+        snake.food = free.length ? free[Math.floor(Math.random() * free.length)] : { x: -1, y: -1 };
+      };
+
+      const snakeReset = () => {
+        const mid = Math.floor(SNAKE_GRID / 2);
+        snake.body = [
+          { x: mid, y: mid },
+          { x: mid - 1, y: mid },
+          { x: mid - 2, y: mid },
+          { x: mid - 3, y: mid }
+        ];
+        snake.dir = { x: 1, y: 0 };
+        snake.nextDir = { x: 1, y: 0 };
+        snake.score = 0;
+        snake.level = 1;
+        snake.tick = 150;
+        snake.acc = 0;
+        snake.lastTs = 0;
+        snake.over = false;
+        snake.paused = false;
+        snakePlaceFood();
+        snakeUpdateHud();
+        drawSnake();
+      };
+
+      const snakeShowOverlay = (mode) => {
+        snake.overlayMode = mode;
+        if (!snakeOverlay) return;
+        const ui = snakeUi();
+        let kicker = ui.idleKicker;
+        let title = ui.idleTitle;
+        let text = ui.idleText;
+        let btn = ui.idleBtn;
+        if (mode === 'paused') {
+          kicker = ui.pausedKicker;
+          title = ui.pausedTitle;
+          text = ui.pausedText;
+          btn = ui.pausedBtn;
+        } else if (mode === 'over') {
+          kicker = ui.overKicker;
+          title = ui.overTitle;
+          text = ui.overText(snake.score);
+          btn = ui.overBtn;
+        }
+        if (snakeKicker) snakeKicker.textContent = kicker;
+        if (snakeOverlayTitle) snakeOverlayTitle.textContent = title;
+        if (snakeOverlayText) snakeOverlayText.textContent = text;
+        if (snakeStart) snakeStart.textContent = btn;
+        snakeOverlay.hidden = false;
+      };
+
+      const snakeHideOverlay = () => {
+        snake.overlayMode = null;
+        if (snakeOverlay) snakeOverlay.hidden = true;
+      };
+
+      const snakeSyncControls = () => {
+        if (!snakePause) return;
+        const ui = snakeUi();
+        snakePause.disabled = !snake.playing && !snake.paused;
+        const label = snake.paused ? ui.resume : ui.pause;
+        snakePause.textContent = label;
+        snakePause.setAttribute('aria-label', label);
+        snakePause.title = label;
+      };
+
+      const snakeLoop = (ts) => {
+        if (!snake.playing || snake.paused) return;
+        if (!snake.lastTs) snake.lastTs = ts;
+        const dt = Math.min(120, ts - snake.lastTs);
+        snake.lastTs = ts;
+        snake.acc += dt;
+        let guard = 0;
+        while (snake.acc >= snake.tick && guard < 4) {
+          snake.acc -= snake.tick;
+          snakeStep();
+          guard += 1;
+          if (!snake.playing) break;
+        }
+        if (snake.playing) {
+          drawSnake();
+          snake.raf = requestAnimationFrame(snakeLoop);
+        }
+      };
+
+      const snakeGameOver = () => {
+        snake.playing = false;
+        snake.paused = false;
+        snake.over = true;
+        if (snake.raf) {
+          cancelAnimationFrame(snake.raf);
+          snake.raf = 0;
+        }
+        let isRecord = false;
+        if (snake.score > snake.hi) {
+          snake.hi = snake.score;
+          store.set('snake_hi', String(snake.hi));
+          isRecord = true;
+        }
+        snakeUpdateHud();
+        drawSnake();
+        snakeSyncControls();
+        snakeShowOverlay('over');
+        if (isRecord) showToast(snakeUi().hiToast(snake.score));
+      };
+
+      const snakeStep = () => {
+        if (!snake.playing || snake.paused) return;
+        snake.dir = snake.nextDir;
+        const head = snake.body[0];
+        const nx = head.x + snake.dir.x;
+        const ny = head.y + snake.dir.y;
+        if (nx < 0 || ny < 0 || nx >= SNAKE_GRID || ny >= SNAKE_GRID) {
+          snakeGameOver();
+          return;
+        }
+        const eating = snake.food && nx === snake.food.x && ny === snake.food.y;
+        const checkBody = eating ? snake.body : snake.body.slice(0, -1);
+        if (checkBody.some((seg) => seg.x === nx && seg.y === ny)) {
+          snakeGameOver();
+          return;
+        }
+        snake.body.unshift({ x: nx, y: ny });
+        if (eating) {
+          snake.score += 10;
+          const nextLevel = Math.floor(snake.score / 50) + 1;
+          if (nextLevel > snake.level) {
+            snake.level = nextLevel;
+            snake.tick = Math.max(72, 150 - (snake.level - 1) * 12);
+          }
+          snakePlaceFood();
+          snakeUpdateHud();
+        } else {
+          snake.body.pop();
+        }
+      };
+
+      const snakeStartGame = () => {
+        if (!snakeCtx) return;
+        if (snake.paused) {
+          snakeResume();
+          return;
+        }
+        snakeReset();
+        snake.playing = true;
+        snake.paused = false;
+        snake.over = false;
+        snake.started = true;
+        snake.lastTs = 0;
+        snake.acc = 0;
+        snakeHideOverlay();
+        snakeSyncControls();
+        if (snake.raf) cancelAnimationFrame(snake.raf);
+        snake.raf = requestAnimationFrame(snakeLoop);
+      };
+
+      const snakePauseGame = () => {
+        if (!snake.playing || snake.paused) return;
+        snake.paused = true;
+        if (snake.raf) {
+          cancelAnimationFrame(snake.raf);
+          snake.raf = 0;
+        }
+        snakeShowOverlay('paused');
+        snakeSyncControls();
+      };
+
+      const snakeResume = () => {
+        if (!snake.playing || !snake.paused) return;
+        snake.paused = false;
+        snake.lastTs = 0;
+        snake.acc = 0;
+        snakeHideOverlay();
+        snakeSyncControls();
+        snake.raf = requestAnimationFrame(snakeLoop);
+      };
+
+      const snakeTogglePause = () => {
+        if (snake.playing && !snake.paused) snakePauseGame();
+        else if (snake.playing && snake.paused) snakeResume();
+      };
+
+      const snakeSetDir = (dir) => {
+        if (!snake.playing || snake.paused) return;
+        let next = null;
+        if (dir === 'up') next = { x: 0, y: -1 };
+        else if (dir === 'down') next = { x: 0, y: 1 };
+        else if (dir === 'left') next = { x: -1, y: 0 };
+        else if (dir === 'right') next = { x: 1, y: 0 };
+        if (!next) return;
+        if (next.x === -snake.dir.x && next.y === -snake.dir.y) return;
+        if (next.x === snake.dir.x && next.y === snake.dir.y) return;
+        snake.nextDir = next;
+      };
+
+      const snakeApplyLang = () => {
+        const ui = snakeUi();
+        if (snakeCanvas) snakeCanvas.setAttribute('aria-label', ui.board);
+        if (arcadeLaunch) {
+          arcadeLaunch.title = ui.launch;
+          arcadeLaunch.setAttribute('aria-label', ui.launch);
+        }
+        if (arcadeEl) arcadeEl.setAttribute('aria-label', ui.launch);
+        if (arcadeEl) {
+          $$('.pad-btn', arcadeEl).forEach((btn) => {
+            const dir = btn.dataset.dir;
+            if (dir && ui[dir]) btn.setAttribute('aria-label', ui[dir]);
+          });
+        }
+        if (snake.overlayMode) snakeShowOverlay(snake.overlayMode);
+        snakeSyncControls();
+      };
+      arcadeRefreshLang = snakeApplyLang;
+
+      const openArcade = () => {
+        if (!arcadeEl || !snakeCtx) return;
+        arcadeEl.hidden = false;
+        requestAnimationFrame(() => arcadeEl.classList.add('is-open'));
+        document.body.style.overflow = 'hidden';
+        snake.open = true;
+        if (!snake.started) {
+          snakeReset();
+          snakeShowOverlay('idle');
+        } else if (snake.over) {
+          snakeShowOverlay('over');
+        } else if (snake.paused) {
+          snakeShowOverlay('paused');
+        }
+        snakeApplyLang();
+        drawSnake();
+        if (snakeCanvas) {
+          window.setTimeout(() => {
+            try {
+              snakeCanvas.focus({ preventScroll: true });
+            } catch (err) {
+              snakeCanvas.focus();
+            }
+          }, 60);
+        }
+      };
+
+      const closeArcade = () => {
+        if (!arcadeEl || arcadeEl.hidden) return;
+        if (snake.playing && !snake.paused) snakePauseGame();
+        snake.open = false;
+        arcadeEl.classList.remove('is-open');
+        document.body.style.overflow = '';
+        window.setTimeout(() => {
+          if (!arcadeEl.classList.contains('is-open')) arcadeEl.hidden = true;
+        }, 180);
+      };
+
+      if (arcadeLaunch) arcadeLaunch.addEventListener('click', openArcade);
+      if (arcadeClose) arcadeClose.addEventListener('click', closeArcade);
+      if (arcadeEl) {
+        arcadeEl.addEventListener('click', (event) => {
+          if (event.target === arcadeEl) closeArcade();
+        });
+      }
+      if (snakeStart) {
+        snakeStart.addEventListener('click', () => {
+          if (snake.paused) snakeResume();
+          else snakeStartGame();
+        });
+      }
+      if (snakePause) snakePause.addEventListener('click', snakeTogglePause);
+      if (arcadeEl) {
+        $$('.pad-btn', arcadeEl).forEach((btn) => {
+          btn.addEventListener('click', () => snakeSetDir(btn.dataset.dir));
+        });
+      }
+      document.addEventListener('keydown', (event) => {
+        if (!snake.open) return;
+        const target = event.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+        const key = event.key;
+        const code = event.code;
+        if (key === 'Escape') {
+          event.preventDefault();
+          closeArcade();
+          return;
+        }
+        if (key === 'ArrowUp' || code === 'KeyW') {
+          event.preventDefault();
+          snakeSetDir('up');
+        } else if (key === 'ArrowDown' || code === 'KeyS') {
+          event.preventDefault();
+          snakeSetDir('down');
+        } else if (key === 'ArrowLeft' || code === 'KeyA') {
+          event.preventDefault();
+          snakeSetDir('left');
+        } else if (key === 'ArrowRight' || code === 'KeyD') {
+          event.preventDefault();
+          snakeSetDir('right');
+        } else if (key === ' ' || key === 'Enter' || code === 'Space' || code === 'Enter') {
+          if (target && target.tagName === 'BUTTON') return;
+          event.preventDefault();
+          if (!snake.playing || snake.over) snakeStartGame();
+          else if (snake.paused) snakeResume();
+        } else if (code === 'KeyP') {
+          event.preventDefault();
+          snakeTogglePause();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && snake.playing && !snake.paused) snakePauseGame();
+      });
+
+      if (snakeCtx) {
+        snakeReset();
+        snakeShowOverlay('idle');
+        snakeApplyLang();
+      } else if (arcadeLaunch) {
+        arcadeLaunch.hidden = true;
       }
 
       // Command palette (Ctrl+K).
@@ -1782,6 +2376,13 @@
               toggleMode();
               showToast((currentLang === 'ru' ? 'Режим: ' : 'Mode: ') + currentMode);
             }
+          },
+          {
+            group: ru ? 'Действия' : 'Actions',
+            label: ru ? 'Играть в Nix Snake' : 'Play Nix Snake',
+            hint: 'snake',
+            icon: '▣',
+            run: () => { window.setTimeout(openArcade, 120); }
           },
           {
             group: ru ? 'Действия' : 'Actions',
@@ -1915,6 +2516,7 @@
         });
       }
       document.addEventListener('keydown', (event) => {
+        if (arcadeEl && !arcadeEl.hidden) return;
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
           event.preventDefault();
           if (palette && palette.hidden) openPalette(); else closePalette();
@@ -1946,6 +2548,7 @@
       // Hidden easter egg: type "nix" anywhere outside inputs.
       let secretBuffer = '';
       document.addEventListener('keydown', (event) => {
+        if (arcadeEl && !arcadeEl.hidden) return;
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const target = event.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
@@ -1986,6 +2589,7 @@
         window.setTimeout(() => layer.remove(), 5200);
       };
       document.addEventListener('keydown', (event) => {
+        if (arcadeEl && !arcadeEl.hidden) return;
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         const target = event.target;
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
